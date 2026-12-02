@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="十二月首周，Java 语言迎来里程碑：结构化并发 JEP 543 结束七轮预览正式定稿，JDK 28 顺手补上一个把安全默认值烘焙进运行时镜像的 jlink 插件。Spring Boot 4.2 的 AMQP 1.0 拆分是「不报错却悄悄改依赖」的暗坑，Spring AI 2.1 用 Decision Models 给 LLM 加护栏。大数据侧无重大发布，一篇 ELK + AI 日志管道实战补上工程细节。AI 生态里，n8n 的 nod 与 plannotator 把「先问再动手」做成了产品。"><title>2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层 - littlepug&#39;s blog</title><link rel="canonical" href="https://littlepug.github.io/2026-12-02-curated-december-structured-concurrency-agent-review/"><link rel="icon" href="/images/avatar.jpg"><meta property="og:type" content="article"><meta property="og:title" content="2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层 - littlepug's blog"><meta property="og:description" content="十二月首周，Java 语言迎来里程碑：结构化并发 JEP 543 结束七轮预览正式定稿，JDK 28 顺手补上一个把安全默认值烘焙进运行时镜像的 jlink 插件。Spring Boot 4.2 的 AMQP 1.0 拆分是「不报错却悄悄改依赖」的暗坑，Spring AI 2.1 用 Decision Models 给 LLM 加护栏。大数据侧无重大发布，一篇 ELK + AI 日志管道实战补上工程细节。AI 生态里，n8n 的 nod 与 plannotator 把「先问再动手」做成了产品。"><meta property="og:url" content="https://littlepug.github.io/2026-12-02-curated-december-structured-concurrency-agent-review/"><meta property="og:image" content="https://littlepug.github.io/images/covers/curated-december-02-2026.svg"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层 - littlepug's blog"><meta name="twitter:description" content="十二月首周，Java 语言迎来里程碑：结构化并发 JEP 543 结束七轮预览正式定稿，JDK 28 顺手补上一个把安全默认值烘焙进运行时镜像的 jlink 插件。Spring Boot 4.2 的 AMQP 1.0 拆分是「不报错却悄悄改依赖」的暗坑，Spring AI 2.1 用 Decision Models 给 LLM 加护栏。大数据侧无重大发布，一篇 ELK + AI 日志管道实战补上工程细节。AI 生态里，n8n 的 nod 与 plannotator 把「先问再动手」做成了产品。"><meta name="twitter:image" content="https://littlepug.github.io/images/covers/curated-december-02-2026.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"><link rel="alternate" type="application/rss+xml" title="littlepug's blog" href="/rss.xml"><script>
+    (function () {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script><style>.breadcrumb[data-astro-cid-qaanghzh]{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);margin-bottom:24px;flex-wrap:wrap}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]{color:var(--text-secondary);transition:color .2s}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]:hover{color:var(--primary)}.breadcrumb-sep[data-astro-cid-qaanghzh]{color:var(--border)}.breadcrumb-current[data-astro-cid-qaanghzh]{color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(320px,70vw)}
+</style>
+<link rel="stylesheet" href="/_astro/_slug_.1eiq_kPK.css">
+<link rel="stylesheet" href="/_astro/_slug_.CFjVZyY0.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a href="/" class="brand"> <img src="/images/avatar.jpg" alt="" class="brand-avatar" width="32" height="32"> <span class="brand-name">littlepug</span> </a> <nav class="nav-main" aria-label="主导航"> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item nav-external">
+GitHub
+</a> </nav> <div class="header-actions"> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"> <span class="icon-sun" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line> <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line> </svg> </span> <span class="icon-moon" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </span> </button> <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line> </svg> </button> </div> </div> <nav class="nav-mobile" id="nav-mobile" hidden> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item">GitHub</a> </nav> </header> <main>  <div class="article-layout" data-astro-cid-fzx4jmue> <article class="article" data-astro-cid-fzx4jmue> <nav class="breadcrumb" aria-label="面包屑" data-astro-cid-qaanghzh> <a href="/" data-astro-cid-qaanghzh>首页</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><a href="/archive" data-astro-cid-qaanghzh>归档</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><span class="breadcrumb-current" data-astro-cid-qaanghzh>2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层</span> </nav>   <img class="article-cover-banner" src="/images/covers/curated-december-02-2026.svg" alt="2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层" width="800" height="450" loading="eager" decoding="async" data-astro-cid-rnodp2ee>  <header class="article-header" data-astro-cid-fzx4jmue> <span class="article-category" data-astro-cid-fzx4jmue>技术精选</span> <h1 class="article-title" data-astro-cid-fzx4jmue>2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层</h1> <div class="article-meta" data-astro-cid-fzx4jmue> <time datetime="2026-12-02" data-astro-cid-fzx4jmue> 2026-12-02 </time> <span class="article-dot" aria-hidden="true" data-astro-cid-fzx4jmue>&middot;</span> <span data-astro-cid-fzx4jmue>10 min 阅读</span> </div> </header> <div class="article-body" id="article-body" data-astro-cid-fzx4jmue> <p>十二月的第一周，Java 侧憋了个大的：<strong>结构化并发（JEP 543）结束七轮预览，正式定稿</strong>，这是自虚拟线程转正后 Java 并发模型的又一次关键落子。AI 生态则继续往「给 Agent 上约束」的方向走——n8n 的 nod 让个人 Agent 每次动手前先问一句，plannotator 把「人工否决权」做成了浏览器里的审阅层。大数据组件（ES / Kafka）本周相对安静，没有新的官方大版本，我用一篇有真实工程细节的 ELK 日志管道实战来补这个方向。本期精选 <strong>7 条</strong>，每条附「是什么 / 为什么值得看 / 适合谁」。</p>
+<h2 id="代码小技巧">代码小技巧</h2>
+<h3 id="1-jdk-28结构化并发jep-543定稿结束七轮预览">1. JDK 28：结构化并发（JEP 543）定稿，结束七轮预览</h3>
+<ul>
+<li><strong>是什么</strong>：<code>StructuredTaskScope</code> 在经历 JDK 21 到 27 共七轮预览后，于本周<strong>正式定稿</strong>纳入 Java 标准，成为并发编程的一等公民。核心 API 稳定为：<code>scope.fork()</code> 派生子任务、<code>scope.join()</code> 等待、<code>Subtask.get()</code> 读取结果，配合 <code>Joiner</code> 自定义策略（<code>onFork</code> / <code>onComplete</code> / <code>result</code> / <code>timeout</code>）。子任务自动继承 <code>ScopedValue</code> 绑定，并在 JSON 线程转储里显示在父线程之下。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#F47067">try</span><span style="color:#ADBAC7"> (</span><span style="color:#F47067">var</span><span style="color:#ADBAC7"> scope</span><span style="color:#F47067"> =</span><span style="color:#ADBAC7"> StructuredTaskScope.</span><span style="color:#DCBDFB">open</span><span style="color:#ADBAC7">(cf </span><span style="color:#F47067">-></span><span style="color:#ADBAC7"> cf</span></span>
+<span class="line"><span style="color:#ADBAC7">        .</span><span style="color:#DCBDFB">withTimeout</span><span style="color:#ADBAC7">(Duration.</span><span style="color:#DCBDFB">ofSeconds</span><span style="color:#ADBAC7">(</span><span style="color:#6CB6FF">2</span><span style="color:#ADBAC7">)).</span><span style="color:#DCBDFB">withName</span><span style="color:#ADBAC7">(</span><span style="color:#96D0FF">"profile-page"</span><span style="color:#ADBAC7">))) {</span></span>
+<span class="line"><span style="color:#ADBAC7">    Subtask</span><span style="color:#F69D50">&#x3C;</span><span style="color:#F47067">String</span><span style="color:#F69D50">> </span><span style="color:#ADBAC7">user</span><span style="color:#F47067"> =</span><span style="color:#ADBAC7"> scope.</span><span style="color:#DCBDFB">fork</span><span style="color:#ADBAC7">(() </span><span style="color:#F47067">-></span><span style="color:#DCBDFB"> findUser</span><span style="color:#ADBAC7">());</span></span>
+<span class="line"><span style="color:#ADBAC7">    Subtask</span><span style="color:#F69D50">&#x3C;</span><span style="color:#F47067">Order</span><span style="color:#F69D50">> </span><span style="color:#ADBAC7">order</span><span style="color:#F47067"> =</span><span style="color:#ADBAC7"> scope.</span><span style="color:#DCBDFB">fork</span><span style="color:#ADBAC7">(() </span><span style="color:#F47067">-></span><span style="color:#DCBDFB"> fetchOrder</span><span style="color:#ADBAC7">());</span></span>
+<span class="line"><span style="color:#ADBAC7">    scope.</span><span style="color:#DCBDFB">join</span><span style="color:#ADBAC7">();</span></span>
+<span class="line"><span style="color:#F47067">    return</span><span style="color:#F47067"> new</span><span style="color:#DCBDFB"> Response</span><span style="color:#ADBAC7">(user.</span><span style="color:#DCBDFB">get</span><span style="color:#ADBAC7">(), order.</span><span style="color:#DCBDFB">get</span><span style="color:#ADBAC7">());</span></span>
+<span class="line"><span style="color:#ADBAC7">} </span><span style="color:#F47067">catch</span><span style="color:#ADBAC7"> (ExecutionException </span><span style="color:#F69D50">e</span><span style="color:#ADBAC7">) {</span></span>
+<span class="line"><span style="color:#F47067">    return</span><span style="color:#F47067"> switch</span><span style="color:#ADBAC7"> (e.</span><span style="color:#DCBDFB">getCause</span><span style="color:#ADBAC7">()) {</span></span>
+<span class="line"><span style="color:#F47067">        case</span><span style="color:#ADBAC7"> CancelledByTimeoutException _ </span><span style="color:#F47067">-></span><span style="color:#DCBDFB"> handleTimeout</span><span style="color:#ADBAC7">();</span></span>
+<span class="line"><span style="color:#F47067">        case</span><span style="color:#ADBAC7"> IOException ioe </span><span style="color:#F47067">-></span><span style="color:#DCBDFB"> handleIo</span><span style="color:#ADBAC7">(ioe);</span></span>
+<span class="line"><span style="color:#F47067">        default</span><span style="color:#F47067"> -></span><span style="color:#F47067"> throw</span><span style="color:#ADBAC7"> e;</span></span>
+<span class="line"><span style="color:#ADBAC7">    };</span></span>
+<span class="line"><span style="color:#ADBAC7">}</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：这是一次「纯新增」的定稿——方法签名与 JDK 27 预览版一致，定稿提交只移除了 <code>@PreviewFeature</code> 注解、没改任何签名，所以团队只需删掉 <code>--enable-preview</code> 重新编译即可迁移。真正要留意的是两点：一是<strong>早期预览（JDK 21~26）的写法不能直接搬</strong>，<code>fork</code> 返回类型、构造函数、<code>join()</code> 签名都改过；二是子任务必须响应中断，否则 <code>close()</code> 会一直等子任务线程结束。另外官方刻意留白：多个子任务同时失败时，<code>join()</code> 并不保证报告哪一个异常（Alan Bateman 在审查期重写了 Javadoc，只承诺「异常必来自某个失败子任务」）。想先尝鲜又不想升 JDK 的，<code>velo/structured-concurrency</code> 已把 JEP 543 API 回移到了 JDK 25。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：需要并发编排多路 IO / RPC、又厌倦 <code>CompletableFuture</code> 的线程泄漏与难排查的 Java 后端团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://www.infoq.cn/article/dsu2PlHW6JXNquGpJZNe">InfoQ：JEP 543 在 JDK 28 中结束七轮预览，正式定稿结构化并发</a> · <a href="https://sammy.hk/jdk-28-structured-concurrency">JDK 28 定稿结构化并发（繁体，含 Joiner 详解）</a></p>
+</li>
+</ul>
+<h3 id="2-jdk-28jlink-新增安全属性插件把安全默认值烘焙进镜像">2. JDK 28：jlink 新增安全属性插件，把安全默认值烘焙进镜像</h3>
+<ul>
+<li><strong>是什么</strong>：JDK 28 给 <code>jlink</code> 加了一个新插件 <code>--security-properties=filename</code>。在构建自定义运行时镜像时，它会更新镜像内 <code>conf/security/java.security</code> 里的匹配 key，并追加新 key——让安全默认值在<strong>链接期</strong>就写死，而不是部署后再去补 patch。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#768390"># 构建最小镜像时，把 DNS 缓存 TTL 写进镜像的安全属性</span></span>
+<span class="line"><span style="color:#F69D50">jlink</span><span style="color:#6CB6FF"> --module-path</span><span style="color:#ADBAC7"> $JAVA_HOME</span><span style="color:#96D0FF">/jmods</span><span style="color:#6CB6FF"> --add-modules</span><span style="color:#96D0FF"> java.base</span><span style="color:#F47067"> \</span></span>
+<span class="line"><span style="color:#6CB6FF">      --security-properties=my-security.props</span><span style="color:#6CB6FF"> --output</span><span style="color:#96D0FF"> custom-runtime</span></span></code></pre>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="properties"><code><span class="line"><span style="color:#768390"># my-security.props</span></span>
+<span class="line"><span style="color:#F47067">networkaddress.cache.ttl</span><span style="color:#ADBAC7">=60</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：容器化场景下，很多团队靠 Dockerfile 里的 <code>sed</code> 或启动脚本去改 <code>java.security</code>，既脆弱又难审计。这个插件把「安全基线」前移到了构建产物本身。使用时有几个明确语义要记住：属性文件里的注释会被忽略；同一属性出现多次时<strong>最后一个值生效</strong>；<code>include</code> 语句会被原样放到生成配置末尾、且不要求被引用文件在构建期存在。两个失败模式要避开——原始 <code>java.security</code> 不能有重复属性或自带 <code>include</code>，否则 <code>jlink</code> 直接报错（跟踪号 JDK-8381580）。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：在 CI 里构建加固版、极简运行时镜像（distroless / scratch）的团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://javarubberduck.com/java/news-2026-11-28-java-jdk">JDK 28 Adds a jlink Security Properties Plugin — JavaRubberDuck</a></p>
+</li>
+</ul>
+<h2 id="框架实践">框架实践</h2>
+<h3 id="3-spring-boot-42amqp-10-拆分rabbitmq-老项目必须改依赖">3. Spring Boot 4.2：AMQP 1.0 拆分，RabbitMQ 老项目必须改依赖</h3>
+<ul>
+<li><strong>是什么</strong>：Spring Boot 4.2（11 月 19 日 GA）引入 OASIS 标准化的 <strong>AMQP 1.0</strong> 支持，代价是<strong>把原来的 RabbitMQ starter 拆开了</strong>。老模块 <code>spring-boot-amqp</code> 改名为 <code>spring-boot-rabbitmq</code>，包名从 <code>org.springframework.boot.amqp</code> 挪到 <code>org.springframework.boot.rabbitmq</code>。三个新 starter 分工如下：</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="xml"><code><span class="line"><span style="color:#768390">&#x3C;!-- 经典 RabbitMQ（AMQP 0-9-1），老项目改成这个 --></span></span>
+<span class="line"><span style="color:#ADBAC7">&#x3C;</span><span style="color:#8DDB8C">dependency</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">  &#x3C;</span><span style="color:#8DDB8C">groupId</span><span style="color:#ADBAC7">>org.springframework.boot&#x3C;/</span><span style="color:#8DDB8C">groupId</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">  &#x3C;</span><span style="color:#8DDB8C">artifactId</span><span style="color:#ADBAC7">>spring-boot-starter-rabbitmq&#x3C;/</span><span style="color:#8DDB8C">artifactId</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">&#x3C;/</span><span style="color:#8DDB8C">dependency</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#768390">&#x3C;!-- RabbitMQ 的 AMQP 1.0 集成 --></span></span>
+<span class="line"><span style="color:#ADBAC7">&#x3C;</span><span style="color:#8DDB8C">dependency</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">  &#x3C;</span><span style="color:#8DDB8C">groupId</span><span style="color:#ADBAC7">>org.springframework.boot&#x3C;/</span><span style="color:#8DDB8C">groupId</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">  &#x3C;</span><span style="color:#8DDB8C">artifactId</span><span style="color:#ADBAC7">>spring-boot-starter-amqp-rabbitmq&#x3C;/</span><span style="color:#8DDB8C">artifactId</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">&#x3C;/</span><span style="color:#8DDB8C">dependency</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#768390">&#x3C;!-- 通用 AMQP 1.0 broker（基于 Qpid ProtonJ2） --></span></span>
+<span class="line"><span style="color:#ADBAC7">&#x3C;</span><span style="color:#8DDB8C">dependency</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">  &#x3C;</span><span style="color:#8DDB8C">groupId</span><span style="color:#ADBAC7">>org.springframework.boot&#x3C;/</span><span style="color:#8DDB8C">groupId</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">  &#x3C;</span><span style="color:#8DDB8C">artifactId</span><span style="color:#ADBAC7">>spring-boot-starter-amqp&#x3C;/</span><span style="color:#8DDB8C">artifactId</span><span style="color:#ADBAC7">></span></span>
+<span class="line"><span style="color:#ADBAC7">&#x3C;/</span><span style="color:#8DDB8C">dependency</span><span style="color:#ADBAC7">></span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：这是 4.2 里最容易被忽视的<strong>静默破坏性变更</strong>——不是编译报错，而是你继续用 <code>spring-boot-starter-amqp</code> 时，语义悄悄从「RabbitMQ 0-9-1」变成了「通用 AMQP 1.0」。经典 RabbitMQ 的 <code>spring.rabbitmq.*</code> 配置保持不变，但 AMQP 1.0 那套走新的 <code>spring.amqp.rabbitmq.*</code> 命名空间。两个坑记牢：<strong>用户名密码无默认值</strong>，不配就匿名认证；配了 SSL bundle 时默认端口会从 5672 变成 5671。升级 4.2 前，先把 AMQP starter、转发头（forwarded headers）、Paketo 镜像、RestTemplate/OTLP 这几处过一遍。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：正在或计划从 4.1 升级到 4.2、且用到 RabbitMQ / AMQP 的团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://marconak-matej.github.io/posts/mm-s-boot-notes-spring-boot-4-2">MM’s Boot Notes — Spring Boot 4.2（AMQP 1.0 详解）</a></p>
+</li>
+</ul>
+<h3 id="4-spring-ai-21decision-models给-llm-输出加确定性护栏">4. Spring AI 2.1：Decision Models，给 LLM 输出加确定性护栏</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：Spring 官方博客 11 月 26 日发布 <strong>Decision Models 指南</strong>。它把大模型输出导向<strong>预定义的决策结果</strong>（是/否、分类、评分），配合「防护栏（Guardrails）」与「评估器（Judges）」两个抽象，让 AI 应用在安全校验、工单分类、答案可信度评估等场景拿到可预期的结构化结果。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：裸调 LLM 做分类/审核，最大的痛是输出不稳定、无法拦截越界。Decision Models 的思路是<strong>先定义结果空间，再让模型在空间内选</strong>，而不是让模型自由发挥，从而把「AI 决策」纳入可测试、可审计的工程流程。同周官方还发了配套的「人工介入工具调用」能力：高风险工具调用（如转账）执行前会<strong>暂停并保留会话状态，跨服务重启后仍可恢复</strong>（park/resume），把 Human-in-the-Loop 做进了框架。两篇连起来看，正是「给 Agent 上护栏」的完整拼图。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：用 Spring 栈接 LLM、需要把 AI 输出接入生产链路（审核、分类、审批）的团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges">Spring AI 2.1 Decision Models（Guardrails &#x26; Judges）</a> · <a href="https://spring.io/blog/2026/11/24/spring-ai-tool-call-confirmation-park-resume">Spring AI 工具调用人工确认（park/resume）</a></p>
+</li>
+</ul>
+<h2 id="大数据组件">大数据组件</h2>
+<h3 id="5-elk--ai-日志管道实战从-filebeat-减量到-ilm-分级归档">5. ELK + AI 日志管道实战：从 Filebeat 减量到 ILM 分级归档</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：本周大数据方向无重大官方发布（Elastic 9.6 与 Kafka 4.4 此前已报），这条用一篇有真实工程细节的实战文补位。它把传统「透传式」ELK 日志管道升级为「AI 增强解析式」：<strong>源头减量</strong>（Filebeat 三级过滤：路径白名单 + 噪音文件排除 + 多行堆栈合并）→ <strong>削峰缓冲</strong>（Kafka 主题 12 分区 + 7 天保留，分区数按「峰值吞吐量」而非「日志总量」规划）→ <strong>解析自动生成</strong>（LLM 产 Grok 规则 + 人工校验固化）→ <strong>分级归档</strong>（按高/中/低价值打 <code>aiops.tier</code> 标签，驱动差异化 ILM 策略）→ <strong>增强旁路化</strong>（主管道禁止同步外呼 AI，防止雪崩）。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：三个踩坑案例的共同结论高度浓缩——<strong>规模上来之后，「隔离」比「功能」更重要</strong>：重正则与轻 JSON 分池、AI 分级旁路化、历史查询与实时写入隔离，全是隔离思想。这也是 ES/Kafka 调优里最容易被「加机器、加分区」绕过去的认知：先明确「允许丢多少、能忍多大延迟、故障时保数据还是保恢复」，再回头调参数，每个选择才有据可依。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：日志量大、正在把 ELK/Kafka 管道从「能跑」做到「可控成本、可排障」的后端与运维团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://blog.51cto.com/dickeryang/15124075">ELK + AI 日志管道实战：从采报到 AI 解析的完整工程细节 — 51CTO</a></p>
+</li>
+</ul>
+<h2 id="工具推荐">工具推荐</h2>
+<h3 id="6-n8n-ionod先问过你才动手的个人-agent">6. n8n-io/nod：先问过你，才动手的个人 Agent</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：工作流自动化厂商 n8n Labs 于 11 月 10 日以<strong>研究预览</strong>形式开源的本地个人 Agent（Apache-2.0）。它自带本机沙箱 Linux 工作区 + Chromium 浏览器，能登录那些没有正式集成接口的网站，去完成<strong>追欠款、整理通话纪要、取消试用订阅</strong>这类「要真的操作网页」的杂务。默认先跑在 macOS 14+ 桌面应用，Windows / Linux 是预览。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：它把「Agent 动手前先确认」做成了产品底线：文件、记忆、已保存登录都留在本机；密码与信用卡由 Vault 在浏览器层注入、<strong>不经过模型</strong>；官方甚至明说「权限检查本身也是个模型，会判断错」，所以当你的指令没覆盖某个动作时，它会停下来问。注意两点：定时任务只在宿主机开机时跑（要常开得放 Mac mini / 服务器）；app 连接默认走 n8n 托管服务、基础使用数据默认分享，需在 Settings → Privacy &#x26; data 关掉。官方自报「98% 任务完成、678 次模拟运行零不安全动作」，<strong>属自报数据，待核实</strong>。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：想用一个本地、可审的 Agent 处理重复办公事务（邮件、账单、表单）的开发者。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/n8n-io/nod">n8n-io/nod — GitHub</a> · <a href="https://cyberq.tw/2026/11/29/github-trends-weekly-report-vol-44-skill">GitHub 趋势周报 Vol.44 详解</a></p>
+</li>
+</ul>
+<h3 id="7-backnotpropplannotator把人工否决权做成-agent-审阅层">7. backnotprop/plannotator：把「人工否决权」做成 Agent 审阅层</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：本周 GitHub 热榜头名（连续第二周官方 #1，总星约 1.5 万）的本地浏览器审阅界面。它通过各 Agent 的 plugins / hooks / commands，直接挂进 <strong>Claude Code、Codex、Copilot CLI、Gemini CLI、OpenCode、Kiro、Droid、Amp、Pi</strong>（Inbox 还支持 Grok Bot、Muse、Hermes、OpenClaw 等个人助理）。Agent 提出计划、生成 HTML 或写完代码后，成果自动在浏览器打开，你标注、留言，再把结构化反馈一键回传；核准后 Agent 才继续。代码审查支持 Git / GitButler / Jujutsu / Perforce 以及 GitHub / GitLab 的 PR / MR。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：当多个 Agent 并行产出时，真正稀缺的不是「再一个 Agent」，而是<strong>一个统一的决策点</strong>。plannotator 的价值在于把「谁批准了什么」落成书面记录——对需要证明「人工审过 AI 产出」的团队，这条记录就是合规的关键。隐私与供应链也做得规整：默认本地、无遥测，大内容分享用 AES-256-GCM 加密后上传、密钥留在 URL 片段；发行文件附 SHA256、SLSA 来源证明与 CycloneDX SBOM，发布前先跑 Grype 扫描（Apache-2.0 + MIT 双授权）。要提醒：它「整理审阅」不等于「验证正确性」，干净的 diff 也可能功能上是错的，<strong>CI 才是最终裁判</strong>。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：已在用 AI 编码 Agent、想统一「人工把关」入口并留痕的团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator — GitHub</a></p>
+</li>
+</ul>
+<h2 id="来源">来源</h2>
+<ul>
+<li><a href="https://www.infoq.cn/article/dsu2PlHW6JXNquGpJZNe">JEP 543 在 JDK 28 中结束七轮预览，正式定稿结构化并发功能 — InfoQ</a></li>
+<li><a href="https://sammy.hk/jdk-28-structured-concurrency">JDK 28 定稿结构化并发 — 森路歷程</a></li>
+<li><a href="https://javarubberduck.com/java/news-2026-11-28-java-jdk">JDK 28 Adds a jlink Security Properties Plugin — JavaRubberDuck</a></li>
+<li><a href="https://marconak-matej.github.io/posts/mm-s-boot-notes-spring-boot-4-2">MM’s Boot Notes — Spring Boot 4.2</a></li>
+<li><a href="https://spring.io/blog/2026/11/26/spring-ai-decision-models-guardrails-judges">Spring AI 2.1 Decision Models（Guardrails &#x26; Judges）— Spring Blog</a></li>
+<li><a href="https://spring.io/blog/2026/11/24/spring-ai-tool-call-confirmation-park-resume">Spring AI 工具调用人工确认（park/resume）— Spring Blog</a></li>
+<li><a href="https://blog.51cto.com/dickeryang/15124075">ELK + AI 日志管道实战 — 51CTO</a></li>
+<li><a href="https://github.com/n8n-io/nod">n8n-io/nod — GitHub</a></li>
+<li><a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator — GitHub</a></li>
+<li><a href="https://cyberq.tw/2026/11/29/github-trends-weekly-report-vol-44-skill">GitHub 趨勢周報 Vol.44 — CyberQ 賽博客</a></li>
+</ul>
+<hr>
+<blockquote>
+<p>附注：本期大数据方向（Elasticsearch / Kafka）无新的官方大版本发布，故以一篇工程实践文承接该主题；<code>nod</code> 的基准数据为官方自报，已标注「待核实」。</p>
+</blockquote> </div> <footer class="article-footer" data-astro-cid-fzx4jmue> <div class="article-footer-tags" data-astro-cid-fzx4jmue> <a href="/tags/curated" class="tag" data-astro-cid-fzx4jmue> curated </a><a href="/tags/ai" class="tag" data-astro-cid-fzx4jmue> ai </a><a href="/tags/java" class="tag" data-astro-cid-fzx4jmue> java </a><a href="/tags/spring" class="tag" data-astro-cid-fzx4jmue> spring </a><a href="/tags/bigdata" class="tag" data-astro-cid-fzx4jmue> bigdata </a><a href="/tags/tools" class="tag" data-astro-cid-fzx4jmue> tools </a> </div> <a href="/" class="back-home" data-astro-cid-fzx4jmue>&larr; 返回首页</a> </footer> </article> <aside class="toc-sidebar" id="toc-sidebar" aria-label="文章目录" data-astro-cid-fzx4jmue> <div class="toc-inner" data-astro-cid-fzx4jmue> <h4 class="toc-title" data-astro-cid-fzx4jmue>目录</h4> <nav id="toc-nav" class="toc-nav" data-astro-cid-fzx4jmue> <p class="toc-empty" data-astro-cid-fzx4jmue>加载中…</p> </nav> </div> </aside> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" data-astro-cid-fzx4jmue> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-fzx4jmue> <line x1="12" y1="19" x2="12" y2="5" data-astro-cid-fzx4jmue></line><polyline points="5 12 12 5 19 12" data-astro-cid-fzx4jmue></polyline> </svg> </button> </div>  </main> <footer class="site-footer"> <div class="footer-grid"> <div class="footer-col"> <p class="footer-brand">
+&copy; 2020 – 2026 <strong>littlepug</strong> </p> <p class="footer-desc">Java 后端与大数据实践，以及 AI 行业快讯、技术精选 — 学习笔记 / 资讯 / 阅读清单。</p> </div> <div class="footer-col"> <h3 class="footer-heading">导航</h3> <ul class="footer-list"> <li><a href="/">首页</a></li><li><a href="/archive">归档</a></li><li><a href="/categories">分类</a></li><li><a href="/tags">标签</a></li><li><a href="/about">关于</a></li> <li><a href="/rss.xml">RSS</a></li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">最近文章</h3> <ul class="footer-list"> <li> <a href="/2026-12-02-curated-december-structured-concurrency-agent-review">2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层</a> </li><li> <a href="/2026-11-26-curated-november-zgc-agent-ecosystem">2026年11月26日技术精选：ZGC 自适应堆与 Agent 生态</a> </li><li> <a href="/2026-11-25-curated-november-elastic96-springai21">2026年11月25日技术精选：Elastic 9.6 与 Spring AI 2.1</a> </li><li> <a href="/2026-11-24-curated-november-java4shell-spring42">十一月第四周技术精选：Java4Shell 漏洞与 Spring 4.2 GA</a> </li><li> <a href="/2026-11-11-curated-november-jdk28-doris-skills">十一月中旬技术精选：JDK 28 前瞻与向量搜索调优</a> </li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">社交</h3> <ul class="footer-list"> <li> <a href="https://github.com/littlepug" target="_blank" rel="noopener">GitHub</a> </li> <li> <a href="/about">联系与合作</a> </li> </ul> </div> </div> <p class="footer-built">Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a></p> </footer> <script type="module">const n=document.documentElement,d=document.getElementById("theme-toggle"),e=document.getElementById("nav-toggle"),a=document.getElementById("nav-mobile");d?.addEventListener("click",()=>{const t=n.getAttribute("data-theme")==="dark"?"light":"dark";n.setAttribute("data-theme",t),localStorage.setItem("theme",t)});e?.addEventListener("click",()=>{a?.hasAttribute("hidden")?(a?.removeAttribute("hidden"),e.setAttribute("aria-expanded","true"),e.setAttribute("aria-label","关闭菜单")):(a?.setAttribute("hidden",""),e.setAttribute("aria-expanded","false"),e.setAttribute("aria-label","打开菜单"))});a?.querySelectorAll("a").forEach(t=>{t.addEventListener("click",()=>{a.setAttribute("hidden",""),e?.setAttribute("aria-expanded","false"),e?.setAttribute("aria-label","打开菜单")})});</script> </body> </html>  <script type="module">function d(){const t=document.getElementById("article-body");if(!t)return;const e=t.querySelectorAll("h2, h3"),c=document.getElementById("toc-nav");if(c){if(e.length===0){c.innerHTML='<p class="toc-empty">暂无目录</p>';return}c.innerHTML="",e.forEach((n,i)=>{const r=`heading-${i}`;n.id=r;const o=document.createElement("a");o.href=`#${r}`,o.textContent=n.textContent||"",o.className=n.tagName==="H2"?"toc-h2":"toc-h3",o.addEventListener("click",s=>{s.preventDefault();const l=document.getElementById(r);if(l){const a=l.getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:a,behavior:"smooth"}),history.pushState(null,"",`#${r}`)}}),c.appendChild(o)})}}function u(){const t=document.querySelectorAll("#article-body h2[id], #article-body h3[id]"),e=document.querySelectorAll("#toc-nav a");if(t.length===0||e.length===0)return;const c=new IntersectionObserver(n=>{n.forEach(i=>{if(!i.isIntersecting)return;const r=i.target.id,o=document.querySelector(`#toc-nav a[href="#${r}"]`);o&&(e.forEach(s=>s.classList.remove("toc-active")),o.classList.add("toc-active"))})},{rootMargin:"-80px 0px -70% 0px",threshold:0});t.forEach(n=>c.observe(n))}document.addEventListener("DOMContentLoaded",()=>{d(),u();const t=document.getElementById("back-to-top");if(!t)return;let e=!1;window.addEventListener("scroll",()=>{e||(requestAnimationFrame(()=>{t.classList.toggle("visible",window.scrollY>400),e=!1}),e=!0)},{passive:!0}),t.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})});</script> 
