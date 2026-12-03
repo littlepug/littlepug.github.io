@@ -1,0 +1,187 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="十二月首周进入下半场，Java 侧迎来关键节点：JDK 28 今日（12/3）进入特性冻结，功能版图基本定盘，GA 定档明年 3 月。一篇 Java Records + Jackson 实操文把「紧凑构造器归一化、关闭静默强转、round-trip 测试」串成可抄代码。大数据侧，ES 9.6 用 ES|QL 直方图分桶戳破 p95 盲区，一篇 Kafka 4.4 深度指南把 10 月 CVE 与调优要点整理成对账清单。AI 生态里，Google Labs 的 stitch-skills 与 Chrome DevTools MCP 把「设计系统落地」与「真实调试」交给 Agent。"><title>2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库 - littlepug&#39;s blog</title><link rel="canonical" href="https://littlepug.github.io/2026-12-03-curated-december-jdk28-freeze-agent-skills/"><link rel="icon" href="/images/avatar.jpg"><meta property="og:type" content="article"><meta property="og:title" content="2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库 - littlepug's blog"><meta property="og:description" content="十二月首周进入下半场，Java 侧迎来关键节点：JDK 28 今日（12/3）进入特性冻结，功能版图基本定盘，GA 定档明年 3 月。一篇 Java Records + Jackson 实操文把「紧凑构造器归一化、关闭静默强转、round-trip 测试」串成可抄代码。大数据侧，ES 9.6 用 ES|QL 直方图分桶戳破 p95 盲区，一篇 Kafka 4.4 深度指南把 10 月 CVE 与调优要点整理成对账清单。AI 生态里，Google Labs 的 stitch-skills 与 Chrome DevTools MCP 把「设计系统落地」与「真实调试」交给 Agent。"><meta property="og:url" content="https://littlepug.github.io/2026-12-03-curated-december-jdk28-freeze-agent-skills/"><meta property="og:image" content="https://littlepug.github.io/images/covers/curated-december-03-2026.svg"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库 - littlepug's blog"><meta name="twitter:description" content="十二月首周进入下半场，Java 侧迎来关键节点：JDK 28 今日（12/3）进入特性冻结，功能版图基本定盘，GA 定档明年 3 月。一篇 Java Records + Jackson 实操文把「紧凑构造器归一化、关闭静默强转、round-trip 测试」串成可抄代码。大数据侧，ES 9.6 用 ES|QL 直方图分桶戳破 p95 盲区，一篇 Kafka 4.4 深度指南把 10 月 CVE 与调优要点整理成对账清单。AI 生态里，Google Labs 的 stitch-skills 与 Chrome DevTools MCP 把「设计系统落地」与「真实调试」交给 Agent。"><meta name="twitter:image" content="https://littlepug.github.io/images/covers/curated-december-03-2026.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"><link rel="alternate" type="application/rss+xml" title="littlepug's blog" href="/rss.xml"><script>
+    (function () {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script><style>.breadcrumb[data-astro-cid-qaanghzh]{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);margin-bottom:24px;flex-wrap:wrap}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]{color:var(--text-secondary);transition:color .2s}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]:hover{color:var(--primary)}.breadcrumb-sep[data-astro-cid-qaanghzh]{color:var(--border)}.breadcrumb-current[data-astro-cid-qaanghzh]{color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(320px,70vw)}
+</style>
+<link rel="stylesheet" href="/_astro/_slug_.1eiq_kPK.css">
+<link rel="stylesheet" href="/_astro/_slug_.CFjVZyY0.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a href="/" class="brand"> <img src="/images/avatar.jpg" alt="" class="brand-avatar" width="32" height="32"> <span class="brand-name">littlepug</span> </a> <nav class="nav-main" aria-label="主导航"> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item nav-external">
+GitHub
+</a> </nav> <div class="header-actions"> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"> <span class="icon-sun" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line> <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line> </svg> </span> <span class="icon-moon" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </span> </button> <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line> </svg> </button> </div> </div> <nav class="nav-mobile" id="nav-mobile" hidden> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item">GitHub</a> </nav> </header> <main>  <div class="article-layout" data-astro-cid-fzx4jmue> <article class="article" data-astro-cid-fzx4jmue> <nav class="breadcrumb" aria-label="面包屑" data-astro-cid-qaanghzh> <a href="/" data-astro-cid-qaanghzh>首页</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><a href="/archive" data-astro-cid-qaanghzh>归档</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><span class="breadcrumb-current" data-astro-cid-qaanghzh>2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库</span> </nav>   <img class="article-cover-banner" src="/images/covers/curated-december-03-2026.svg" alt="2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库" width="800" height="450" loading="eager" decoding="async" data-astro-cid-rnodp2ee>  <header class="article-header" data-astro-cid-fzx4jmue> <span class="article-category" data-astro-cid-fzx4jmue>技术精选</span> <h1 class="article-title" data-astro-cid-fzx4jmue>2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库</h1> <div class="article-meta" data-astro-cid-fzx4jmue> <time datetime="2026-12-03" data-astro-cid-fzx4jmue> 2026-12-03 </time> <span class="article-dot" aria-hidden="true" data-astro-cid-fzx4jmue>&middot;</span> <span data-astro-cid-fzx4jmue>10 min 阅读</span> </div> </header> <div class="article-body" id="article-body" data-astro-cid-fzx4jmue> <p>十二月第一周的后半段，Java 侧迎来一个值得标记的时间点：<strong>JDK 28 于今日（12/3）正式进入 Rampdown Phase One（特性冻结）</strong>，这意味着功能版图基本定盘、不会再纳入新的 JEP。AI 生态则继续往「把专业能力交给 Agent」的方向走——Google Labs 的 stitch-skills 让编码助手直接操作设计系统，Chrome DevTools MCP 让 Agent 用真实浏览器证据排错，而不是靠猜。大数据侧没有新的官方大版本，我用 ES 9.6 的一个实用新特性 + 一篇 Kafka 4.4 生产深度指南来承接。本期精选 <strong>7 条</strong>，每条附「是什么 / 为什么值得看 / 适合谁」。</p>
+<h2 id="代码小技巧">代码小技巧</h2>
+<h3 id="1-jdk-28-今日进入特性冻结rampdown-phase-one">1. JDK 28 今日进入特性冻结（Rampdown Phase One）</h3>
+<ul>
+<li><strong>是什么</strong>：按照 OpenJDK 官方项目页的时间表，JDK 28 于 <strong>2026 年 12 月 3 日</strong>进入 Rampdown Phase One（特性冻结），此后不再纳入新的 JEP，转入缺陷收敛阶段，<strong>General Availability 定档 2027 年 3 月 9 日</strong>。冻结前最后一版早期访问构建 Build 26 已于 11 月 30 日放出。定盘后的特性版图里，最值得提前摸清的是这几项：结构化并发（JEP 543，本周刚定稿）、值对象（JEP 401 Value Objects，预览）、Simple JSON API（JEP 540，孵化）、ZGC 提速（JEP 545）与 ZGC 自适应堆（JEP 546）。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#768390"># 冻结后各 EA 构建仍会陆续放出，尝鲜可用官方构建</span></span>
+<span class="line"><span style="color:#768390"># 确认当前 EA 版本（JDK 28）</span></span>
+<span class="line"><span style="color:#F69D50">java</span><span style="color:#6CB6FF"> -version</span><span style="color:#768390">   # 输出形如 openjdk 28-ea ...</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：特性冻结是一道分水岭——<strong>现在开始评估，比 GA 那天再慌着升要划算得多</strong>。语言层面的 API 形态已基本锁定，团队可以放心地基于 Build 26+ 做兼容性验证、跑一遍依赖（尤其 AOT / 反射 / agent 相关）的冒烟。要提醒的是：值对象（JEP 401）与 Simple JSON API（JEP 540）都还是预览/孵化态，<strong>API 仍有微调空间</strong>，别在生产直接踩，先在隔离环境验证。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：负责 JDK 升级路线规划的技术负责人，以及想提前熟悉 JDK 28 语言特性的后端工程师。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://jdk.java.net/28/">OpenJDK — JDK 28 Early-Access Builds（含 Schedule &#x26; Features）</a></p>
+</li>
+</ul>
+<h3 id="2-java-records--jacksonnull-安全schema-演进与-round-trip-测试">2. Java Records + Jackson：Null 安全、Schema 演进与 round-trip 测试</h3>
+<ul>
+<li><strong>是什么</strong>：一篇把 <code>record</code> 与 Jackson 结合做「契约式序列化」的实操文（dev.to），三个技巧可以直接抄：① 在 <code>record</code> 的<strong>紧凑构造器</strong>里做 null 归一化，让下游代码彻底不用判空；② 关闭 Jackson 的<strong>静默类型强转</strong>，让 <code>{"id": 42}</code> 这种数字不会悄悄变成字符串 <code>"42"</code>；③ 用 jqwik 的 <strong>property-based test</strong> 做序列化 round-trip 测试，守住反序列化不变量。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#ADBAC7">@</span><span style="color:#F47067">JsonInclude</span><span style="color:#ADBAC7">(JsonInclude.Include.NON_ABSENT)</span></span>
+<span class="line"><span style="color:#ADBAC7">@</span><span style="color:#F47067">JsonIgnoreProperties</span><span style="color:#ADBAC7">(</span><span style="color:#6CB6FF">ignoreUnknown</span><span style="color:#F47067"> =</span><span style="color:#6CB6FF"> true</span><span style="color:#ADBAC7">)</span></span>
+<span class="line"><span style="color:#F47067">public</span><span style="color:#F47067"> record</span><span style="color:#F69D50"> Profile</span><span style="color:#ADBAC7">(String id, Optional</span><span style="color:#F47067">&#x3C;</span><span style="color:#ADBAC7">String</span><span style="color:#F47067">></span><span style="color:#ADBAC7"> headline, List</span><span style="color:#F47067">&#x3C;</span><span style="color:#ADBAC7">String</span><span style="color:#F47067">></span><span style="color:#ADBAC7"> skills) {</span></span>
+<span class="line"><span style="color:#F47067">    public</span><span style="color:#DCBDFB"> Profile</span><span style="color:#ADBAC7"> {</span></span>
+<span class="line"><span style="color:#ADBAC7">        Objects.</span><span style="color:#DCBDFB">requireNonNull</span><span style="color:#ADBAC7">(id, </span><span style="color:#96D0FF">"id"</span><span style="color:#ADBAC7">);</span></span>
+<span class="line"><span style="color:#ADBAC7">        headline </span><span style="color:#F47067">=</span><span style="color:#ADBAC7"> headline </span><span style="color:#F47067">==</span><span style="color:#6CB6FF"> null</span><span style="color:#F47067"> ?</span><span style="color:#ADBAC7"> Optional.</span><span style="color:#DCBDFB">empty</span><span style="color:#ADBAC7">() </span><span style="color:#F47067">:</span><span style="color:#ADBAC7"> headline;   </span><span style="color:#768390">// 归一化 Optional</span></span>
+<span class="line"><span style="color:#ADBAC7">        skills </span><span style="color:#F47067">=</span><span style="color:#ADBAC7"> skills </span><span style="color:#F47067">==</span><span style="color:#6CB6FF"> null</span><span style="color:#F47067"> ?</span><span style="color:#ADBAC7"> List.</span><span style="color:#DCBDFB">of</span><span style="color:#ADBAC7">() </span><span style="color:#F47067">:</span><span style="color:#ADBAC7"> List.</span><span style="color:#DCBDFB">copyOf</span><span style="color:#ADBAC7">(skills);    </span><span style="color:#768390">// 归一化集合</span></span>
+<span class="line"><span style="color:#ADBAC7">    }</span></span>
+<span class="line"><span style="color:#ADBAC7">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#768390">// 关闭静默强转：数字不能自动塞进字符串字段</span></span>
+<span class="line"><span style="color:#ADBAC7">ObjectMapper</span><span style="color:#ADBAC7"> strict</span><span style="color:#F47067"> =</span><span style="color:#F47067"> new</span><span style="color:#DCBDFB"> ObjectMapper</span><span style="color:#ADBAC7">().</span><span style="color:#DCBDFB">registerModule</span><span style="color:#ADBAC7">(</span><span style="color:#F47067">new</span><span style="color:#DCBDFB"> Jdk8Module</span><span style="color:#ADBAC7">());</span></span>
+<span class="line"><span style="color:#ADBAC7">strict.</span><span style="color:#DCBDFB">coercionConfigFor</span><span style="color:#ADBAC7">(LogicalType.Textual)</span></span>
+<span class="line"><span style="color:#ADBAC7">      .</span><span style="color:#DCBDFB">setCoercion</span><span style="color:#ADBAC7">(CoercionInputShape.Integer, CoercionAction.Fail)</span></span>
+<span class="line"><span style="color:#ADBAC7">      .</span><span style="color:#DCBDFB">setCoercion</span><span style="color:#ADBAC7">(CoercionInputShape.Float, CoercionAction.Fail);</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：多数 Java 团队把 DTO 当「无脑 getter/setter 的 POJO」，恰恰在反序列化边界埋下静默 bug——类型被悄悄强转、未知枚举抛异常、新字段没默认值就崩老客户端。这篇把「紧凑构造器」和「强转配置」两个平时各说各话的话题串起来，还补上了 <strong>Schema 演进</strong>的正确姿势：字段<strong>只增不改</strong>、新字段带默认值、枚举留 <code>READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE</code> 兜底。注意 Records 配合 <code>Optional</code> 字段需要注册 <code>jackson-datatype-jdk8</code> 模块（<code>Jdk8Module</code>），否则序列化行为不对。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：用 Jackson + record 做 API/DTO、吃过「数字被静默转字符串」「未知枚举抛异常」的亏的后端工程师。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://dev.to/imshubh/java-records-and-jackson-null-safety-schema-evolution-and-round-trip-tests-jph">Java Records and Jackson: Null Safety, Schema Evolution, and Round-Trip Tests — dev.to</a></p>
+</li>
+</ul>
+<h2 id="框架实践">框架实践</h2>
+<h3 id="3-spring-boot-虚拟线程实战吞吐提升-3-倍但瓶颈会搬家">3. Spring Boot 虚拟线程实战：吞吐提升 3 倍，但瓶颈会搬家</h3>
+<ul>
+<li><strong>是什么</strong>：一篇 Spring Boot 虚拟线程实战文（CSDN），结论落在「吞吐提升 3 倍」之外更关键的一句话：<strong>瓶颈不会消失，只会搬家</strong>。开启只需一行 <code>spring.threads.virtual.enabled: true</code>，业务代码不动；但它只对 <strong>IO 密集</strong>任务有效，CPU 密集是误区。闸门（平台线程池）拆掉后，压力会直接转嫁给数据库和下游，必须自己加限流。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="properties"><code><span class="line"><span style="color:#768390"># application.properties：一行开启虚拟线程</span></span>
+<span class="line"><span style="color:#F47067">spring.threads.virtual.enabled</span><span style="color:#ADBAC7">=true</span></span></code></pre>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#768390">// 虚拟线程下，需要保留隔离的场景用信号量手动限流（示意）</span></span>
+<span class="line"><span style="color:#ADBAC7">Semaphore</span><span style="color:#ADBAC7"> limiter</span><span style="color:#F47067"> =</span><span style="color:#F47067"> new</span><span style="color:#DCBDFB"> Semaphore</span><span style="color:#ADBAC7">(</span><span style="color:#6CB6FF">50</span><span style="color:#ADBAC7">);   </span><span style="color:#768390">// 保护下游承载上限</span></span>
+<span class="line"><span style="color:#ADBAC7">limiter.</span><span style="color:#DCBDFB">acquire</span><span style="color:#ADBAC7">();</span></span>
+<span class="line"><span style="color:#F47067">try</span><span style="color:#ADBAC7"> {</span></span>
+<span class="line"><span style="color:#ADBAC7">    orderService.</span><span style="color:#DCBDFB">checkStock</span><span style="color:#ADBAC7">(itemId);</span></span>
+<span class="line"><span style="color:#ADBAC7">} </span><span style="color:#F47067">finally</span><span style="color:#ADBAC7"> {</span></span>
+<span class="line"><span style="color:#ADBAC7">    limiter.</span><span style="color:#DCBDFB">release</span><span style="color:#ADBAC7">();</span></span>
+<span class="line"><span style="color:#ADBAC7">}</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：虚拟线程不是新特性，但绝大多数文章只写到「一行开启、吞吐翻倍」就结束了。这篇的增量在于<strong>开启之后</strong>：连接池大小、ThreadLocal 用量、下游承载能力是上线前必查三项；<code>synchronized</code> 在早期 JDK 会把虚拟线程钉（pin）在载体线程上，需对照 JEP 491 确认自己的 JDK 是否已修复。适合那些已经开了虚拟线程、却反过来把数据库/第三方打满的团队复盘。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：已启用或准备启用虚拟线程、又担心「把压力转嫁给下游」的 Spring Boot 团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://blog.csdn.net/scy799327210/article/details/167224769">Spring Boot 虚拟线程实战：吞吐提升 3 倍 — CSDN</a></p>
+</li>
+</ul>
+<h2 id="大数据组件">大数据组件</h2>
+<h3 id="4-elasticsearch-96esql-直方图分桶戳破-p95-的盲区">4. Elasticsearch 9.6：ES|QL 直方图分桶，戳破 p95 的盲区</h3>
+<ul>
+<li><strong>是什么</strong>：Elastic 官方 Search Labs 新文介绍 ES 9.6 的一个实用增强——ES|QL 的 <code>BUCKET</code> 现在支持直方图字段，新增 <code>COUNT(histogram, bucket)</code> 签名，能把整个延迟<strong>分布</strong>摊开看，而不是只给一个被压扁的百分位数字。p95 只能告诉你「5% 请求慢于 2.5s」，却看不到其余 95% 的形状：是单峰还是多峰？长尾来自哪个接口？</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="plaintext"><code><span class="line"><span>-- 三行 ES|QL 把延迟分布画成柱状图，并按路由拆分</span></span>
+<span class="line"><span>FROM metrics-generic.otel-default</span></span>
+<span class="line"><span>| STATS COUNT(http.server.request.duration, 100) BY http.route</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：性能排障里，percentile 是「把分布压扁成单点」，会掩盖多峰和长尾——而长尾往往指向某个具体接口。把直方图按维度拆开，就能直接锁定「慢在哪」。这是可观测性上很实用的一招，且对 OTel 指数直方图原生支持。兼容矩阵要记清：<code>exponential_histogram</code> 原生支持、<code>TDigest</code> 可在最小/最大质心间返回 0 计数的空桶、legacy histogram 需先 cast 成 <code>tdigest</code> 或 <code>exponential_histogram</code>。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：用 ES/OTel 做可观测性、被「p95 正常但用户仍投诉慢」困扰的 SRE 与后端团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://www.elastic.co/search-labs/blog/esql-histogram-latency-distribution-heatmap">Your p95 hides 95% of requests; ES|QL histogram charts don’t — Elastic Search Labs</a></p>
+</li>
+</ul>
+<h3 id="5-kafka-44-生产深度指南一份能当-checklist-用的对账清单">5. Kafka 4.4 生产深度指南：一份能当 checklist 用的对账清单</h3>
+<ul>
+<li><strong>是什么</strong>：一篇面向 Kafka 4.4 的超长生产实战指南（中英双语），系统过了一遍生产最容易踩的坑：持久性（<code>acks</code> / <code>min.insync.replicas</code>）、顺序性（key 分区 + 单分区内有序）、消费者组（rebalance 与保留窗口）、<strong>分层存储</strong>（KIP-405）、恰好一次（三要件 + <code>read_uncommitted</code> 默认值陷阱）、Connect（offset 语义 + <code>config.storage.replication.factor=-1</code> 的坑）、Streams（<code>state.dir</code> 只是 changelog 缓存 + KAFKA-20616 RocksDB 内存泄漏）、安全基线（TLS / SCRAM+JWKS / 最小权限 ACL）。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="properties"><code><span class="line"><span style="color:#768390"># 分层存储（KIP-405）：broker 级 + topic 级开关</span></span>
+<span class="line"><span style="color:#F47067">remote.log.storage.system.enable</span><span style="color:#ADBAC7">=true   </span><span style="color:#768390"># broker 级</span></span>
+<span class="line"><span style="color:#F47067">remote.storage.enable</span><span style="color:#ADBAC7">=true              </span><span style="color:#768390"># topic 级</span></span>
+<span class="line"><span style="color:#F47067">local.retention.ms</span><span style="color:#ADBAC7">=86400000             </span><span style="color:#768390"># 数据在本地磁盘保留多久，冷段才搬去对象存储</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：它把 10 月那批 CVE（含 CVE-2026-110985 JWT 签名绕过、CVE-2026-114349 解压内存放大）和对应修复版本（4.2.2 / 4.3.2 / 4.4.0）、以及**「仅升级不够」的缓解措施**（如 <code>max.decompressed.message.bytes</code> 要设上限）都整理进了对应章节。比零散的调优参数文更有体系，升级前可以当对账清单逐条过。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：运维 Kafka 4.x 集群、或准备从老版本升级、需要一份「上线前对账清单」的团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://whereq.github.io/blog/Kafka-Production-Deep-Dive">Kafka in Production — A Deep Dive for Kafka 4.4（英文）</a> · <a href="https://whereq.github.io/blog/Kafka-Production-Deep-Dive-CN">Kafka 生产实战 —— 面向 Kafka 4.4 的深度指南（中文）</a></p>
+</li>
+</ul>
+<h2 id="工具推荐">工具推荐</h2>
+<h3 id="6-google-labs-codestitch-skills把设计系统交给-agent-的技能库">6. google-labs-code/stitch-skills：把设计系统交给 Agent 的技能库</h3>
+<ul>
+<li><strong>是什么</strong>：Google Labs 官方维护的 Agent Skills 库（Apache-2.0），本周增长约 +2.6k star、累计约 1.5 万（第三方榜单口径，<strong>以仓库为准</strong>）。它把 Google Stitch（设计系统 / 前端工作流工具）的能力封装成遵循「Agent Skills 开放标准」的技能，让 Antigravity、Gemini CLI、Claude Code、Cursor 等 coding agent 直接操作 Stitch：从现有网站提取设计令牌、把前端代码转成 Stitch 设计、把 Stitch 屏幕转成带设计令牌的 React 组件、生成演示视频等，分 <code>stitch-design</code> / <code>stitch-build</code> / <code>stitch-utilities</code> 三组，需先配 Stitch MCP server。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#768390"># Claude Code 下批量安装（设计类技能相互依赖，建议整组装）</span></span>
+<span class="line"><span style="color:#F69D50">npx</span><span style="color:#96D0FF"> plugins</span><span style="color:#96D0FF"> add</span><span style="color:#96D0FF"> google-labs-code/stitch-skills</span><span style="color:#6CB6FF"> --scope</span><span style="color:#96D0FF"> project</span><span style="color:#6CB6FF"> --target</span><span style="color:#96D0FF"> claude-code</span></span>
+<span class="line"><span style="color:#768390"># 或按需安装单个技能</span></span>
+<span class="line"><span style="color:#F69D50">npx</span><span style="color:#96D0FF"> skills</span><span style="color:#96D0FF"> add</span><span style="color:#96D0FF"> google-labs-code/stitch-skills</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：这是「Agent 技能标准化」趋势的又一个官方样本——技能不再是散装 prompt，而是走开放标准、跨 agent 复用的组件。对前端团队尤其实用：让 agent 直接读懂并落设计系统，是「设计 → 代码」链条的关键一环。要留意 README 的边界声明：<strong>这不是 Google 官方支持的产品，也不适用 Google 漏洞奖励计划</strong>，用前心里有数。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：用 Stitch 做界面设计、想让 coding agent 把设计稿落成代码的前端/全栈团队；关注 Agent Skills 生态演进的开发者。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills — GitHub</a> · <a href="https://stitch.withgoogle.com/docs/mcp/setup">Stitch MCP Setup 官方文档</a></p>
+</li>
+</ul>
+<h3 id="7-chromedevtoolschrome-devtools-mcp给-agent-装上一双真实的眼和手">7. ChromeDevTools/chrome-devtools-mcp：给 Agent 装上一双「真实的眼和手」</h3>
+<ul>
+<li><strong>是什么</strong>：Chrome DevTools 官方团队维护的 MCP server（Apache-2.0），累计约 6 万 star（第三方口径，<strong>以仓库为准</strong>）。它把 Chrome DevTools 的底层能力封装成 MCP 工具交给 coding agent——性能 trace、网络请求、console（带 source map 的堆栈）、计算样式、堆快照，让 Agent 从<strong>真实浏览器实例</strong>拿证据，而不是靠截图猜。本周（12/2）发 <strong>v1.15.0</strong>，新增 agents plugin marketplace 与 Codex plugin manifest；上一版 v1.14（11/24）则补了 service worker 可见性、computed styles、live errors 等「证据维度」。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#ADBAC7">{</span></span>
+<span class="line"><span style="color:#8DDB8C">  "mcpServers"</span><span style="color:#ADBAC7">: {</span></span>
+<span class="line"><span style="color:#8DDB8C">    "chrome-devtools"</span><span style="color:#ADBAC7">: {</span></span>
+<span class="line"><span style="color:#8DDB8C">      "command"</span><span style="color:#ADBAC7">: </span><span style="color:#96D0FF">"npx"</span><span style="color:#ADBAC7">,</span></span>
+<span class="line"><span style="color:#8DDB8C">      "args"</span><span style="color:#ADBAC7">: [</span><span style="color:#96D0FF">"-y"</span><span style="color:#ADBAC7">, </span><span style="color:#96D0FF">"chrome-devtools-mcp@latest"</span><span style="color:#ADBAC7">]</span></span>
+<span class="line"><span style="color:#ADBAC7">    }</span></span>
+<span class="line"><span style="color:#ADBAC7">  }</span></span>
+<span class="line"><span style="color:#ADBAC7">}</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：官方两周连发两个版本，迭代快且方向清晰——把「调试证据」越做越全，直击前端/全栈 AI 编程的最大断层：「agent 改完代码，却看不到真实渲染」。两个隐私开关要记：性能工具默认会把 trace URL 发给 Google CrUX API 取真实用户数据（<code>--no-performance-crux</code> 关），使用统计默认开启（<code>--no-usage-statistics</code> 关）。另外它会把浏览器内容暴露给 MCP 客户端，<strong>别在存有敏感登录态的浏览器实例上跑</strong>。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：用 Claude Code / Cursor / Copilot 做前端或全栈开发、受够了「agent 改完代码却看不到真实渲染」的开发者。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp — GitHub</a> · <a href="https://newreleases.io/project/github/ChromeDevTools/chrome-devtools-mcp/release/chrome-devtools-mcp-v1.15.0">chrome-devtools-mcp v1.15.0 Release Notes</a></p>
+</li>
+</ul>
+<h2 id="来源">来源</h2>
+<ul>
+<li><a href="https://jdk.java.net/28/">OpenJDK — JDK 28 Early-Access Builds</a></li>
+<li><a href="https://dev.to/imshubh/java-records-and-jackson-null-safety-schema-evolution-and-round-trip-tests-jph">Java Records and Jackson: Null Safety, Schema Evolution, and Round-Trip Tests — dev.to</a></li>
+<li><a href="https://blog.csdn.net/scy799327210/article/details/167224769">Spring Boot 虚拟线程实战：吞吐提升 3 倍 — CSDN</a></li>
+<li><a href="https://www.elastic.co/search-labs/blog/esql-histogram-latency-distribution-heatmap">Your p95 hides 95% of requests; ES|QL histogram charts don’t — Elastic Search Labs</a></li>
+<li><a href="https://whereq.github.io/blog/Kafka-Production-Deep-Dive">Kafka in Production — A Deep Dive for Kafka 4.4 — WhereQ</a></li>
+<li><a href="https://whereq.github.io/blog/Kafka-Production-Deep-Dive-CN">Kafka 生产实战 —— 面向 Kafka 4.4 的深度指南 — WhereQ（中文）</a></li>
+<li><a href="https://github.com/google-labs-code/stitch-skills">google-labs-code/stitch-skills — GitHub</a></li>
+<li><a href="https://stitch.withgoogle.com/docs/mcp/setup">Stitch MCP Setup — Google</a></li>
+<li><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp — GitHub</a></li>
+<li><a href="https://newreleases.io/project/github/ChromeDevTools/chrome-devtools-mcp/release/chrome-devtools-mcp-v1.15.0">chrome-devtools-mcp v1.15.0 Release Notes — NewReleases</a></li>
+</ul>
+<hr>
+<blockquote>
+<p>附注：本期大数据方向（Elasticsearch / Kafka）无新的官方大版本发布，故以 ES 9.6 的一个新特性 + 一篇 Kafka 4.4 生产深度指南承接；stitch-skills 与 chrome-devtools-mcp 的 star 数为第三方榜单口径、Spring Boot 虚拟线程文中的「3 倍」为作者实测，均已标注「以仓库 / 原文为准」。</p>
+</blockquote> </div> <footer class="article-footer" data-astro-cid-fzx4jmue> <div class="article-footer-tags" data-astro-cid-fzx4jmue> <a href="/tags/curated" class="tag" data-astro-cid-fzx4jmue> curated </a><a href="/tags/ai" class="tag" data-astro-cid-fzx4jmue> ai </a><a href="/tags/java" class="tag" data-astro-cid-fzx4jmue> java </a><a href="/tags/spring" class="tag" data-astro-cid-fzx4jmue> spring </a><a href="/tags/bigdata" class="tag" data-astro-cid-fzx4jmue> bigdata </a><a href="/tags/tools" class="tag" data-astro-cid-fzx4jmue> tools </a> </div> <a href="/" class="back-home" data-astro-cid-fzx4jmue>&larr; 返回首页</a> </footer> </article> <aside class="toc-sidebar" id="toc-sidebar" aria-label="文章目录" data-astro-cid-fzx4jmue> <div class="toc-inner" data-astro-cid-fzx4jmue> <h4 class="toc-title" data-astro-cid-fzx4jmue>目录</h4> <nav id="toc-nav" class="toc-nav" data-astro-cid-fzx4jmue> <p class="toc-empty" data-astro-cid-fzx4jmue>加载中…</p> </nav> </div> </aside> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" data-astro-cid-fzx4jmue> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-fzx4jmue> <line x1="12" y1="19" x2="12" y2="5" data-astro-cid-fzx4jmue></line><polyline points="5 12 12 5 19 12" data-astro-cid-fzx4jmue></polyline> </svg> </button> </div>  </main> <footer class="site-footer"> <div class="footer-grid"> <div class="footer-col"> <p class="footer-brand">
+&copy; 2020 – 2026 <strong>littlepug</strong> </p> <p class="footer-desc">Java 后端与大数据实践，以及 AI 行业快讯、技术精选 — 学习笔记 / 资讯 / 阅读清单。</p> </div> <div class="footer-col"> <h3 class="footer-heading">导航</h3> <ul class="footer-list"> <li><a href="/">首页</a></li><li><a href="/archive">归档</a></li><li><a href="/categories">分类</a></li><li><a href="/tags">标签</a></li><li><a href="/about">关于</a></li> <li><a href="/rss.xml">RSS</a></li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">最近文章</h3> <ul class="footer-list"> <li> <a href="/2026-12-03-curated-december-jdk28-freeze-agent-skills">2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库</a> </li><li> <a href="/2026-12-02-curated-december-structured-concurrency-agent-review">2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层</a> </li><li> <a href="/2026-11-26-curated-november-zgc-agent-ecosystem">2026年11月26日技术精选：ZGC 自适应堆与 Agent 生态</a> </li><li> <a href="/2026-11-25-curated-november-elastic96-springai21">2026年11月25日技术精选：Elastic 9.6 与 Spring AI 2.1</a> </li><li> <a href="/2026-11-24-curated-november-java4shell-spring42">十一月第四周技术精选：Java4Shell 漏洞与 Spring 4.2 GA</a> </li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">社交</h3> <ul class="footer-list"> <li> <a href="https://github.com/littlepug" target="_blank" rel="noopener">GitHub</a> </li> <li> <a href="/about">联系与合作</a> </li> </ul> </div> </div> <p class="footer-built">Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a></p> </footer> <script type="module">const n=document.documentElement,d=document.getElementById("theme-toggle"),e=document.getElementById("nav-toggle"),a=document.getElementById("nav-mobile");d?.addEventListener("click",()=>{const t=n.getAttribute("data-theme")==="dark"?"light":"dark";n.setAttribute("data-theme",t),localStorage.setItem("theme",t)});e?.addEventListener("click",()=>{a?.hasAttribute("hidden")?(a?.removeAttribute("hidden"),e.setAttribute("aria-expanded","true"),e.setAttribute("aria-label","关闭菜单")):(a?.setAttribute("hidden",""),e.setAttribute("aria-expanded","false"),e.setAttribute("aria-label","打开菜单"))});a?.querySelectorAll("a").forEach(t=>{t.addEventListener("click",()=>{a.setAttribute("hidden",""),e?.setAttribute("aria-expanded","false"),e?.setAttribute("aria-label","打开菜单")})});</script> </body> </html>  <script type="module">function d(){const t=document.getElementById("article-body");if(!t)return;const e=t.querySelectorAll("h2, h3"),c=document.getElementById("toc-nav");if(c){if(e.length===0){c.innerHTML='<p class="toc-empty">暂无目录</p>';return}c.innerHTML="",e.forEach((n,i)=>{const r=`heading-${i}`;n.id=r;const o=document.createElement("a");o.href=`#${r}`,o.textContent=n.textContent||"",o.className=n.tagName==="H2"?"toc-h2":"toc-h3",o.addEventListener("click",s=>{s.preventDefault();const l=document.getElementById(r);if(l){const a=l.getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:a,behavior:"smooth"}),history.pushState(null,"",`#${r}`)}}),c.appendChild(o)})}}function u(){const t=document.querySelectorAll("#article-body h2[id], #article-body h3[id]"),e=document.querySelectorAll("#toc-nav a");if(t.length===0||e.length===0)return;const c=new IntersectionObserver(n=>{n.forEach(i=>{if(!i.isIntersecting)return;const r=i.target.id,o=document.querySelector(`#toc-nav a[href="#${r}"]`);o&&(e.forEach(s=>s.classList.remove("toc-active")),o.classList.add("toc-active"))})},{rootMargin:"-80px 0px -70% 0px",threshold:0});t.forEach(n=>c.observe(n))}document.addEventListener("DOMContentLoaded",()=>{d(),u();const t=document.getElementById("back-to-top");if(!t)return;let e=!1;window.addEventListener("scroll",()=>{e||(requestAnimationFrame(()=>{t.classList.toggle("visible",window.scrollY>400),e=!1}),e=!0)},{passive:!0}),t.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})});</script> 
