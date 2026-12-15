@@ -1,0 +1,176 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="十二月中旬，一条暗线悄然贯通：后量子 TLS 从「可选」走向「默认」。Elasticsearch 9.6 于 12/7 正式 GA，默认启用 X25519MLKEM768 混合后量子密钥交换；JDK 28 则新增非混合 ML-KEM 组。Spring 侧，Spring AI Agent 与 stream-source 两个实验项目落地，为 2027 年 Spring AI 3.0 定下「类型安全 Agent + 虚拟线程流式」基调。Datadog 报告显示 Java 21 已反超 17、尾延迟降至约 1/4。"><title>2026年12月15日技术精选：后量子TLS与Spring Agent - littlepug&#39;s blog</title><link rel="canonical" href="https://littlepug.github.io/2026-12-15-curated-december-post-quantum-tls-spring-agent/"><link rel="icon" href="/images/avatar.jpg"><meta property="og:type" content="article"><meta property="og:title" content="2026年12月15日技术精选：后量子TLS与Spring Agent - littlepug's blog"><meta property="og:description" content="十二月中旬，一条暗线悄然贯通：后量子 TLS 从「可选」走向「默认」。Elasticsearch 9.6 于 12/7 正式 GA，默认启用 X25519MLKEM768 混合后量子密钥交换；JDK 28 则新增非混合 ML-KEM 组。Spring 侧，Spring AI Agent 与 stream-source 两个实验项目落地，为 2027 年 Spring AI 3.0 定下「类型安全 Agent + 虚拟线程流式」基调。Datadog 报告显示 Java 21 已反超 17、尾延迟降至约 1/4。"><meta property="og:url" content="https://littlepug.github.io/2026-12-15-curated-december-post-quantum-tls-spring-agent/"><meta property="og:image" content="https://littlepug.github.io/images/covers/curated-december-15-2026.svg"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="2026年12月15日技术精选：后量子TLS与Spring Agent - littlepug's blog"><meta name="twitter:description" content="十二月中旬，一条暗线悄然贯通：后量子 TLS 从「可选」走向「默认」。Elasticsearch 9.6 于 12/7 正式 GA，默认启用 X25519MLKEM768 混合后量子密钥交换；JDK 28 则新增非混合 ML-KEM 组。Spring 侧，Spring AI Agent 与 stream-source 两个实验项目落地，为 2027 年 Spring AI 3.0 定下「类型安全 Agent + 虚拟线程流式」基调。Datadog 报告显示 Java 21 已反超 17、尾延迟降至约 1/4。"><meta name="twitter:image" content="https://littlepug.github.io/images/covers/curated-december-15-2026.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"><link rel="alternate" type="application/rss+xml" title="littlepug's blog" href="/rss.xml"><script>
+    (function () {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script><style>.breadcrumb[data-astro-cid-qaanghzh]{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);margin-bottom:24px;flex-wrap:wrap}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]{color:var(--text-secondary);transition:color .2s}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]:hover{color:var(--primary)}.breadcrumb-sep[data-astro-cid-qaanghzh]{color:var(--border)}.breadcrumb-current[data-astro-cid-qaanghzh]{color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(320px,70vw)}
+</style>
+<link rel="stylesheet" href="/_astro/_slug_.1eiq_kPK.css">
+<link rel="stylesheet" href="/_astro/_slug_.CFjVZyY0.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a href="/" class="brand"> <img src="/images/avatar.jpg" alt="" class="brand-avatar" width="32" height="32"> <span class="brand-name">littlepug</span> </a> <nav class="nav-main" aria-label="主导航"> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item nav-external">
+GitHub
+</a> </nav> <div class="header-actions"> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"> <span class="icon-sun" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line> <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line> </svg> </span> <span class="icon-moon" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </span> </button> <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line> </svg> </button> </div> </div> <nav class="nav-mobile" id="nav-mobile" hidden> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item">GitHub</a> </nav> </header> <main>  <div class="article-layout" data-astro-cid-fzx4jmue> <article class="article" data-astro-cid-fzx4jmue> <nav class="breadcrumb" aria-label="面包屑" data-astro-cid-qaanghzh> <a href="/" data-astro-cid-qaanghzh>首页</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><a href="/archive" data-astro-cid-qaanghzh>归档</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><span class="breadcrumb-current" data-astro-cid-qaanghzh>2026年12月15日技术精选：后量子TLS与Spring Agent</span> </nav>   <img class="article-cover-banner" src="/images/covers/curated-december-15-2026.svg" alt="2026年12月15日技术精选：后量子TLS与Spring Agent" width="800" height="450" loading="eager" decoding="async" data-astro-cid-rnodp2ee>  <header class="article-header" data-astro-cid-fzx4jmue> <span class="article-category" data-astro-cid-fzx4jmue>技术精选</span> <h1 class="article-title" data-astro-cid-fzx4jmue>2026年12月15日技术精选：后量子TLS与Spring Agent</h1> <div class="article-meta" data-astro-cid-fzx4jmue> <time datetime="2026-12-15" data-astro-cid-fzx4jmue> 2026-12-15 </time> <span class="article-dot" aria-hidden="true" data-astro-cid-fzx4jmue>&middot;</span> <span data-astro-cid-fzx4jmue>12 min 阅读</span> </div> </header> <div class="article-body" id="article-body" data-astro-cid-fzx4jmue> <p>十二月中旬，一条看似独立的新闻串起了一个共同主题：<strong>「后量子 TLS」正式从实验室走进默认配置</strong>。Elasticsearch 9.6 于 12/7 正式 GA，默认对 REST 与节点间流量启用混合后量子密钥交换；JDK 28 则在最新 EA 构建里新增了非混合的 ML-KEM 组。Spring 侧本周有两件大事：Spring AI Agent 与 stream-source 两个实验项目落地，等于提前剧透了 2027 年 Spring AI 3.0 的编程模型——「类型安全的 Agent + 虚拟线程友好的流式」。此外 Datadog 的《State of Java 2026》给了后端团队一份硬核的升级理由。本期精选 <strong>7 条</strong>，每条附「是什么 / 为什么值得看 / 适合谁」。</p>
+<h2 id="大数据与安全">大数据与安全</h2>
+<h3 id="1-elasticsearch-96-正式-ga后量子-tls-默认开启">1. Elasticsearch 9.6 正式 GA：后量子 TLS 默认开启</h3>
+<ul>
+<li><strong>是什么</strong>：Elasticsearch 9.6.0 于 <strong>2026 年 12 月 7 日</strong>发布正式版（自托管版现已可下载）。最值得后端关注的一个变化是：9.6 在 <strong>REST 与节点间（node-to-node mTLS）的 TLS 1.3 连接上，默认启用混合后量子密钥交换 <code>X25519MLKEM768</code></strong>，且<strong>无需任何配置</strong>。其内置的 OpenJDK 27 把经典 X25519 与 NIST 标准化的后量子算法 ML-KEM-768 组合成混合密钥，只要至少一方不被破解就仍然安全，专门对抗「现在截获、将来解密」（Harvest Now, Decrypt Later）的攻击。8.19.22 / 9.4.8 / 9.5.5 补丁也已捆绑 JDK 27 并默认启用混合交换。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#768390"># 无需配置：9.6 默认协商 X25519MLKEM768（对端支持时），老客户端静默回退 x25519</span></span>
+<span class="line"><span style="color:#768390"># 混合 ClientHello 超过 1500 字节 MTU，会拆成两个 TCP 段一起发出，握手不增加往返</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：量子计算机一旦实用化，今天记录的密文就可能在未来被批量解密。这套机制把「密钥交换」换成混合式，而证书与签名仍走经典算法，属于<strong>低风险的默认增强</strong>——升级本身不增加握手往返，老客户端也能静默回退。对存有敏感数据的搜索/日志集群，「默认抗 HNDL」是实打实的合规加分项。要留意的边界：这只是密钥交换的升级，不改变 TLS 证书体系，也<strong>不替代</strong>对传输数据的端到端加密策略。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：运维 Elasticsearch 集群、关注合规与数据长期机密性的后端 / SRE 团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://www.elastic.co/search-labs/blog/post-quantum-tls-key-exchange-elasticsearch">Harvest now, decrypt never: Post-quantum TLS is on by default in Elasticsearch — Elastic Search Labs</a> · <a href="https://juejin.cn/post/7717945752312692763">中文解读 — 稀土掘金</a> · <a href="https://elastic.co/downloads/elasticsearch">Elasticsearch 下载页（9.6.0，2026-12-07）</a></p>
+</li>
+</ul>
+<h3 id="2-kafka-44streams-静态成员的性能回归修复">2. Kafka 4.4：streams 静态成员的性能回归修复</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：Kafka 4.4 分支本周（12/3、12/11）合入了两个消费者组稳定性修复，会随后续 4.4.x 补丁落地。其一 <strong>KAFKA-21707</strong>（Confluent Matthias J. Sax）：4.4.0 不再派发 warm-up 任务，但在默认 <code>group.streams.num.warmup.replicas=2</code> 下，<strong>每个 streams 心跳仍会跑一遍 O(members) 的 refiner 脚手架</strong>（即使是无操作的 no-op refiner，也会检查中间分配的 active task 数并缓存副本），造成稳定心跳下的性能回归；修复后 no-op refiner 场景直接把中间分配等同于目标分配，不再 refine/check/cache。其二 <strong>KAFKA-21220 / KAFKA-20516</strong>：动态消费者以 <code>REMAIN_IN_GROUP</code> 关闭时，若 poll 超时过期，会触发非法的 <code>LEAVING → PREPARE_LEAVING</code> 状态迁移，导致 close future 永远不完成。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：这是「升级到 4.4 之后才发现」的典型隐蔽回归——<strong>静态成员 + Kafka Streams</strong> 的组合在 4.4 里心跳存在 O(members) 的隐性开销，成员越多越明显；<code>REMAIN_IN_GROUP</code> 关闭挂起则会让消费线程卡死。如果你已经上 4.4 且大量用 Streams，这两条值得在下一个补丁发布时优先核对。需要留意：修复仍在 4.4 分支、尚未进入已发布版本，<strong>当前没有可直接下载的修复版</strong>，属于「待落地」状态。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：跑 Kafka 4.4 + Kafka Streams / 静态成员、关注消费者组稳定性的团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://lists.apache.org/thread.html/9vh7olbgh638x127564m1dt9mx3zxh88">KAFKA-21707 修复提交 — Apache mail-archive</a> · <a href="https://lists.apache.org/thread.html/mng5mcjbpjwkwbz3qmznzl9w31wdxz02">KAFKA-21220/KAFKA-20516 修复提交 — Apache mail-archive</a></p>
+</li>
+</ul>
+<h2 id="代码小技巧">代码小技巧</h2>
+<h3 id="3-jdk-28-ea-build-27新增后量子-ml-kem-组--线程转储改进">3. JDK 28 EA Build 27：新增后量子 ML-KEM 组 + 线程转储改进</h3>
+<ul>
+<li><strong>是什么</strong>：JDK 28 早期访问版 Release Notes 于 <strong>2026-12-11</strong> 更新到 Build 27，有两个值得记住的点。① 新增三个 TLS 1.3 组 <strong>MLKEM512 / MLKEM768 / MLKEM1024</strong>——这是<strong>非混合</strong>的后量子组，<strong>默认不启用</strong>，需要显式开启；② 线程转储改进（Build 26 起）：<code>jcmd Thread.dump_to_file</code> 与 <code>HotSpotDiagnosticMXBean.dumpThreads</code> 现在会为每个线程条目带上 <code>java.lang.Thread</code> 对象的 identity 字符串（更容易把一次 <code>Thread.join</code> 对应到目标线程），并且被 <code>StructuredTaskScope.join</code> 挂起的线程会把 <code>parkBlocker</code> 设为该 scope（定位并发任务树更容易）。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#768390"># 显式启用 JDK 28 的非混合后量子 TLS 组（默认关闭，会整体替换默认组列表）</span></span>
+<span class="line"><span style="color:#F69D50">java</span><span style="color:#6CB6FF"> -Djdk.tls.namedGroups=MLKEM768</span><span style="color:#6CB6FF"> -jar</span><span style="color:#96D0FF"> app.jar</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#768390"># 或程序内设置</span></span>
+<span class="line"><span style="color:#768390"># sslParameters.setNamedGroups(List.of("MLKEM768"));</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#768390"># 线程转储增强：jcmd Thread.dump_to_file 已带 Thread 对象 identity + StructuredTaskScope parkBlocker</span></span>
+<span class="line"><span style="color:#F69D50">jcmd</span><span style="color:#F47067"> &#x3C;</span><span style="color:#96D0FF">pi</span><span style="color:#ADBAC7">d</span><span style="color:#F47067">></span><span style="color:#96D0FF"> Thread.dump_to_file</span><span style="color:#6CB6FF"> -format=json</span><span style="color:#96D0FF"> dump.json</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：JDK 28 的特性已在 12/3 冻结，但 EA 构建仍在持续迭代，这些是<strong>冻结后新增的运行时细节</strong>，会直接影响后续升级评估。注意区分：JDK 27 的 <code>X25519MLKEM768</code> 是<strong>混合且默认开启</strong>，JDK 28 新增的 <code>MLKEM768</code> 是<strong>非混合且默认关闭</strong>——两者不能混为一谈；用 <code>jdk.tls.namedGroups</code> 时它会<strong>完整替换</strong>默认组列表，需要按优先级把想提供的组全部列出来，否则可能意外丢组。线程转储那两条是排查结构化并发卡死时的实用改进。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：提前做 JDK 28 兼容性验证、或深挖结构化并发排障的后端工程师。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://jdk.java.net/28/release-notes">JDK 28 Early-Access Release Notes — OpenJDK</a></p>
+</li>
+</ul>
+<h3 id="4-stream-source用阻塞式代码写流式虚拟线程友好">4. stream-source：用阻塞式代码写流式，虚拟线程友好</h3>
+<ul>
+<li><strong>是什么</strong>：Spring 团队（Rossen Stoyanchev）本周在 This Week in Spring 里正式介绍了 <strong>stream-source</strong>——一个小型流式库，让流式数据<strong>读起来像普通阻塞代码</strong>，天然适配虚拟线程。核心类型是 <code>Source</code>，消费者在一个循环里用 <code>receiveNext</code> / <code>next</code> 拉取数据，生产者通常继承 <code>AbstractSource</code>；<code>Exchange</code> / <code>SourceTask</code> 让生产者与消费者跑在不同线程上。它以 <strong>Java 17 为基线、在 Java 21+ 默认用虚拟线程</strong>，提供与 Reactive Streams 的双向适配器，并带实验性的 RestClient SSE 支持。当前 <strong>0.8.0</strong>，1.0 GA 计划 2027 年 5 月。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#768390">// 拉取式 Source 循环（示意）：阻塞语义 + 虚拟线程，避免响应式算子链</span></span>
+<span class="line"><span style="color:#F47067">try</span><span style="color:#ADBAC7"> (Source</span><span style="color:#F69D50">&#x3C;</span><span style="color:#F47067">String</span><span style="color:#F69D50">> </span><span style="color:#ADBAC7">source</span><span style="color:#F47067"> =</span><span style="color:#ADBAC7"> service.</span><span style="color:#DCBDFB">stream</span><span style="color:#ADBAC7">(request)) {</span></span>
+<span class="line"><span style="color:#F47067">    while</span><span style="color:#ADBAC7"> (</span><span style="color:#6CB6FF">true</span><span style="color:#ADBAC7">) {</span></span>
+<span class="line"><span style="color:#ADBAC7">        String</span><span style="color:#ADBAC7"> next</span><span style="color:#F47067"> =</span><span style="color:#ADBAC7"> source.</span><span style="color:#DCBDFB">receiveNext</span><span style="color:#ADBAC7">();   </span><span style="color:#768390">// 阻塞等待下一条，虚拟线程下不占用平台线程</span></span>
+<span class="line"><span style="color:#F47067">        if</span><span style="color:#ADBAC7"> (next </span><span style="color:#F47067">==</span><span style="color:#6CB6FF"> null</span><span style="color:#ADBAC7">) </span><span style="color:#F47067">break</span><span style="color:#ADBAC7">;              </span><span style="color:#768390">// 流结束</span></span>
+<span class="line"><span style="color:#DCBDFB">        onToken</span><span style="color:#ADBAC7">(next);</span></span>
+<span class="line"><span style="color:#ADBAC7">    }</span></span>
+<span class="line"><span style="color:#ADBAC7">}</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：这是 Spring 对「Java 流式编程到底该不该绑死 Project Reactor」给出的答案——<strong>用命令式 + 虚拟线程替代响应式回调</strong>，对不熟悉 Reactor 的后端团队更友好，背压通过 <code>Exchange</code>/<code>SourceTask</code> 模型处理。它把 JEP 444（虚拟线程）、JEP 491（无 pinning 同步）、JEP 543（结构化并发）三件套当作支撑，直接服务 SSE、LLM token 流式与 MCP 响应。Spring AI 3.0 与 MCP Java SDK 都计划在它之上构建，Spring Framework 7.2（2027/11）跟进——<strong>这是 Spring 流式技术路线的风向标</strong>。当前仍是实验版，别上生产，但值得先摸 API。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：在做 LLM token 流式、SSE、MCP 响应，或想摆脱 Reactor 心智负担的 Spring 后端团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026">This Week in Spring — December 8th, 2026（含官方 release 链接）</a> · <a href="https://springofficehours.io/episodes/s5e32-discover-spring-ai-agent-with-sebastien-deleuze">Spring Office Hours S5E32 — stream-source 讨论</a></p>
+</li>
+</ul>
+<h2 id="框架与-agent-生态">框架与 Agent 生态</h2>
+<h3 id="5-spring-ai-agent类型安全的-jvm-agent-框架">5. Spring AI Agent：类型安全的 JVM Agent 框架</h3>
+<ul>
+<li><strong>是什么</strong>：Spring 与 JetBrains 联手推出实验项目 <strong>Spring AI Agent</strong>（孵化于 <code>spring-projects-experimental/spring-ai-agent</code>，0.8.0，Apache-2.0）。核心是类型化的 <code>Agent&#x3C;I, O></code> 接口，输入输出用 Java <code>record</code> 或 Kotlin data class 表达，而不是把流程全交给字符串 prompt。内置实现包括：<code>ChatClientAgent</code>（基于 Spring AI ChatClient）、<code>ModelGraphAgent</code> / <code>GraphAgent</code>（图编排，每个节点可单独测试）、<code>A2ARemoteAgent</code>（经 A2A 协议调用远端 Agent）、<code>SessionFeature</code> / <code>CheckpointFeature</code>（会话状态与崩溃/人工审批后可从检查点恢复）。计划 <strong>2027 年 5 月随 Spring AI 3.0 合并进主干</strong>；JetBrains 的 Koog 则停止新增功能，其核心设计被吸收进来。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="java"><code><span class="line"><span style="color:#768390">// 类型化 Agent：输入输出是 record，而非散装 prompt（示意）</span></span>
+<span class="line"><span style="color:#F47067">public</span><span style="color:#F47067"> record</span><span style="color:#F69D50"> RefundRequest</span><span style="color:#ADBAC7">(String orderId, String reason) {}</span></span>
+<span class="line"><span style="color:#F47067">public</span><span style="color:#F47067"> record</span><span style="color:#F69D50"> RefundDecision</span><span style="color:#ADBAC7">(</span><span style="color:#F47067">boolean</span><span style="color:#ADBAC7"> approved, String note) {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#ADBAC7">Agent</span><span style="color:#F69D50">&#x3C;</span><span style="color:#F47067">RefundRequest</span><span style="color:#F69D50">, </span><span style="color:#F47067">RefundDecision</span><span style="color:#F69D50">> </span><span style="color:#ADBAC7">agent</span><span style="color:#F47067"> =</span><span style="color:#ADBAC7"> GraphAgent.</span><span style="color:#F47067">&#x3C;</span><span style="color:#ADBAC7">RefundRequest, RefundDecision</span><span style="color:#F47067">></span><span style="color:#DCBDFB">builder</span><span style="color:#ADBAC7">()</span></span>
+<span class="line"><span style="color:#ADBAC7">        .</span><span style="color:#DCBDFB">addNode</span><span style="color:#ADBAC7">(</span><span style="color:#96D0FF">"validate"</span><span style="color:#ADBAC7">, step </span><span style="color:#F47067">-></span><span style="color:#768390"> /* 校验订单 */</span><span style="color:#ADBAC7">)</span></span>
+<span class="line"><span style="color:#ADBAC7">        .</span><span style="color:#DCBDFB">addNode</span><span style="color:#ADBAC7">(</span><span style="color:#96D0FF">"decide"</span><span style="color:#ADBAC7">,  step </span><span style="color:#F47067">-></span><span style="color:#768390"> /* 产出决策 */</span><span style="color:#ADBAC7">)</span></span>
+<span class="line"><span style="color:#ADBAC7">        .</span><span style="color:#DCBDFB">build</span><span style="color:#ADBAC7">();</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#ADBAC7">RefundDecision</span><span style="color:#ADBAC7"> decision</span><span style="color:#F47067"> =</span><span style="color:#ADBAC7"> agent.</span><span style="color:#DCBDFB">call</span><span style="color:#ADBAC7">(</span><span style="color:#F47067">new</span><span style="color:#DCBDFB"> RefundRequest</span><span style="color:#ADBAC7">(</span><span style="color:#96D0FF">"ORD-42"</span><span style="color:#ADBAC7">, </span><span style="color:#96D0FF">"重复下单"</span><span style="color:#ADBAC7">));</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：对 JVM 后端来说，这是「多步工具调用 + 人工审批 + 崩溃恢复」第一次有了<strong>类型安全、可单元测试</strong>的标准形状——每个图节点能隔离测试，状态能持久化、能从中间恢复。相比自己搓 Agent 循环，这大大降低了可预测性与可测试性成本。要注意：目前是<strong>实验项目、API 可能再变</strong>，官方建议先反馈 GitHub issue、别在生产依赖，等 3.0 合并再看。对 Spring 团队，这也是「Agents 成为 Spring 一等组件」的第一张图景。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：想在 Spring 生态里做可靠、可测试 AI Agent 的 Java/Kotlin 后端团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://blog.jetbrains.com/zh-hans/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership">Spring AI Agent for Java and Kotlin — JetBrains 官方博客（中文）</a> · <a href="https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026">This Week in Spring — December 8th, 2026</a></p>
+</li>
+</ul>
+<h3 id="6-openui生成式-ui-的开放标准">6. OpenUI：生成式 UI 的开放标准</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：<code>thesysdev/openui</code>（TypeScript，MIT）自我定位为「生成式 UI 的开放标准」，本周登上 GitHub Trending 周榜，一周涨约 <strong>6,157</strong> 星、累计约 <strong>2.3 万</strong>（第三方口径，<strong>以仓库为准</strong>）。核心是自创的流式优先语言 <strong>OpenUI Lang</strong>：模型不再吐笨重 JSON，而是输出紧凑的 UI 描述，渲染器<strong>边收 token 边画</strong>；官方称比 JSON 省最多 67% token（<strong>项目方自述，暂无第三方基准，待核实</strong>）。链路是「定义组件库 → 依库自动生成系统提示 → 模型输出 OpenUI Lang → 渐进渲染」，模型能产出什么界面被组件库严格框定。为 React / Vue / Svelte / Angular / SwiftUI / Jetpack Compose 提供第一方运行时，另有 channels 包把同样输出编译成 Slack / Teams / Discord / Telegram / WhatsApp 的原生交互卡片；12/9 发 <code>@openuidev/server</code> 0.8.0。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：它要解决的是 AI 助手开发者最烦的一件事——「问上季度销量，希望模型直接给图表，结果回你一段文字」。把「文字回复 → 可交互界面」这一步抽象成流式优先、组件约束的标准，既省 token 又提升可控性。对做 AI 客服、内部数据助手、Slack 机器人等场景的前后端团队尤其有吸引力。可控性的来源是<strong>组件库决定可生成范围</strong>，比「祈祷模型别乱来」强得多。token 节省比例与跨端一致性仍建议自行实测。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：做 AI 助手 / 聊天产品，想把模型输出变成可点击图表、表单、卡片的前端与全栈团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/thesysdev/openui">thesysdev/openui — GitHub</a> · <a href="https://www.aiposthub.com/openui-generative-ui-open-standard-guide-20261210">OpenUI 是什么：生成式 UI 开放标准 — AI 邮报</a></p>
+</li>
+</ul>
+<h2 id="数据洞察">数据洞察</h2>
+<h3 id="7-datadogstate-of-java-2026java-21-反超-17尾延迟降至约-14">7. Datadog《State of Java 2026》：Java 21 反超 17，尾延迟降至约 1/4</h3>
+<ul>
+<li><strong>是什么</strong>：Datadog 基于其可观测平台<strong>数十万生产 Java 服务的真实遥测</strong>（Continuous Profiler + JFR 采 JVM 版本 / GC / 容器限制，APM 采 p99，SCA 扫 Maven 依赖）发布《State of Java 2026》，数据快照取 2026 年 6 月 15 日。关键结论：版本分布 <strong>Java 8 占 7%、11 占 9%、17 占 31%、21 占 40%、25 占 9%</strong>——Java 21 首次反超 17 成为生产主流，80% 服务已在 17+；超 80% 服务跑在容器里。最硬的一条是<strong>尾延迟</strong>：p99 从 Java 8 的 230ms → 11 的 145ms → 17 的 83ms → 21 的 64ms，8 到 21 降到约 1/4，主因是 GC（Parallel 整堆停顿 → G1 分代迭代）。报告还显示约 28% 的服务 GC 选型不当（<strong>第三方解读口径，以原文为准</strong>），以及 Spring 使用占比超 75%。</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>p99 平均尾延迟（Datadog 观测，越新越低）</span></span>
+<span class="line"><span>Java 8   230 ms</span></span>
+<span class="line"><span>Java 11  145 ms</span></span>
+<span class="line"><span>Java 17   83 ms</span></span>
+<span class="line"><span>Java 21   64 ms</span></span></code></pre>
+<ul>
+<li>
+<p><strong>为什么值得看</strong>：这可能是近期最「能直接拿来当升级论据」的一份报告——它不是问卷自报，而是<strong>真实生产负载</strong>，规避了各家调查口径打架的问题。给团队三个可落地动作：① 用 p99 尾延迟作为「要不要升 LTS」的量化依据（8→21 约 1/4）；② 自查 GC 是否选型不当（很多服务仍用默认收集器、且为极低流量做容量配置）；③ 借「新版补丁更及时」推动规范化补丁节奏。注意边界：样本只代表「买了 Datadog」的组织，存在选择偏差，不能外推成整个 Java 世界。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：要做 JDK 升级决策的技术负责人、架构师，以及想用数据说服团队「升级值得」的 SRE。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://www.infoq.cn/article/y5zV9xbHKlKOfXdvNqOa">Datadog Java 生态现状报告 — InfoQ 中文</a> · <a href="https://juejin.cn/post/7717186317902020643">Java 21 已占 40%，AI 依赖暴涨 — 稀土掘金</a></p>
+</li>
+</ul>
+<h2 id="来源">来源</h2>
+<ul>
+<li><a href="https://www.elastic.co/search-labs/blog/post-quantum-tls-key-exchange-elasticsearch">Post-quantum TLS is on by default in Elasticsearch — Elastic Search Labs</a></li>
+<li><a href="https://juejin.cn/post/7717945752312692763">现在截获，永远无法解密：Elasticsearch 默认启用后量子 TLS — 稀土掘金</a></li>
+<li><a href="https://elastic.co/downloads/elasticsearch">Elasticsearch 9.6.0 下载页 — Elastic</a></li>
+<li><a href="https://lists.apache.org/thread.html/9vh7olbgh638x127564m1dt9mx3zxh88">KAFKA-21707：修复 streams 组静态成员 bug 与性能回归 — Apache mail-archive</a></li>
+<li><a href="https://lists.apache.org/thread.html/mng5mcjbpjwkwbz3qmznzl9w31wdxz02">KAFKA-21220 / KAFKA-20516：修复动态成员 REMAIN_IN_GROUP 关闭行为 — Apache mail-archive</a></li>
+<li><a href="https://jdk.java.net/28/release-notes">JDK 28 Early-Access Release Notes — OpenJDK</a></li>
+<li><a href="https://spring.io/blog/2026/12/08/this-week-in-spring-december-8th-2026">This Week in Spring — December 8th, 2026 — Spring</a></li>
+<li><a href="https://blog.jetbrains.com/zh-hans/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership">Spring AI Agent for Java and Kotlin — JetBrains 官方博客</a></li>
+<li><a href="https://springofficehours.io/episodes/s5e32-discover-spring-ai-agent-with-sebastien-deleuze">Discover Spring AI Agent with Sébastien Deleuze — Spring Office Hours</a></li>
+<li><a href="https://github.com/thesysdev/openui">thesysdev/openui — GitHub</a></li>
+<li><a href="https://www.aiposthub.com/openui-generative-ui-open-standard-guide-20261210">OpenUI 是什么：生成式 UI 开放标准 — AI 邮报</a></li>
+<li><a href="https://www.infoq.cn/article/y5zV9xbHKlKOfXdvNqOa">Datadog Java 生态现状报告 — InfoQ 中文</a></li>
+<li><a href="https://juejin.cn/post/7717186317902020643">Java 21 已占 40%，AI 依赖暴涨 3 倍 — 稀土掘金</a></li>
+</ul>
+<hr>
+<blockquote>
+<p>附注：本期「后量子 TLS」在 Elasticsearch 9.6 与 JDK 28 中同时出现，但机制不同——ES 用的是 JDK 27 的混合组 <code>X25519MLKEM768</code>（默认开启），JDK 28 新增的是非混合 <code>MLKEM512/768/1024</code>（默认关闭），正文已区分。OpenUI 的「67% token 节省」为项目方自述、Datadog「28% 服务 GC 选型不当」为第三方解读口径，均标注「以原文/仓库为准」。Spring AI Agent 与 stream-source 均为实验项目，API 可能再变，不建议生产依赖。Kafka 两项修复尚未进入已发布补丁版本，属「待落地」。</p>
+</blockquote> </div> <footer class="article-footer" data-astro-cid-fzx4jmue> <div class="article-footer-tags" data-astro-cid-fzx4jmue> <a href="/tags/curated" class="tag" data-astro-cid-fzx4jmue> curated </a><a href="/tags/ai" class="tag" data-astro-cid-fzx4jmue> ai </a><a href="/tags/java" class="tag" data-astro-cid-fzx4jmue> java </a><a href="/tags/spring" class="tag" data-astro-cid-fzx4jmue> spring </a><a href="/tags/bigdata" class="tag" data-astro-cid-fzx4jmue> bigdata </a><a href="/tags/tools" class="tag" data-astro-cid-fzx4jmue> tools </a> </div> <a href="/" class="back-home" data-astro-cid-fzx4jmue>&larr; 返回首页</a> </footer> </article> <aside class="toc-sidebar" id="toc-sidebar" aria-label="文章目录" data-astro-cid-fzx4jmue> <div class="toc-inner" data-astro-cid-fzx4jmue> <h4 class="toc-title" data-astro-cid-fzx4jmue>目录</h4> <nav id="toc-nav" class="toc-nav" data-astro-cid-fzx4jmue> <p class="toc-empty" data-astro-cid-fzx4jmue>加载中…</p> </nav> </div> </aside> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" data-astro-cid-fzx4jmue> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-fzx4jmue> <line x1="12" y1="19" x2="12" y2="5" data-astro-cid-fzx4jmue></line><polyline points="5 12 12 5 19 12" data-astro-cid-fzx4jmue></polyline> </svg> </button> </div>  </main> <footer class="site-footer"> <div class="footer-grid"> <div class="footer-col"> <p class="footer-brand">
+&copy; 2020 – 2026 <strong>littlepug</strong> </p> <p class="footer-desc">Java 后端与大数据实践，以及 AI 行业快讯、技术精选 — 学习笔记 / 资讯 / 阅读清单。</p> </div> <div class="footer-col"> <h3 class="footer-heading">导航</h3> <ul class="footer-list"> <li><a href="/">首页</a></li><li><a href="/archive">归档</a></li><li><a href="/categories">分类</a></li><li><a href="/tags">标签</a></li><li><a href="/about">关于</a></li> <li><a href="/rss.xml">RSS</a></li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">最近文章</h3> <ul class="footer-list"> <li> <a href="/2026-12-15-curated-december-post-quantum-tls-spring-agent">2026年12月15日技术精选：后量子TLS与Spring Agent</a> </li><li> <a href="/2026-12-03-curated-december-jdk28-freeze-agent-skills">2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库</a> </li><li> <a href="/2026-12-02-curated-december-structured-concurrency-agent-review">2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层</a> </li><li> <a href="/2026-11-26-curated-november-zgc-agent-ecosystem">2026年11月26日技术精选：ZGC 自适应堆与 Agent 生态</a> </li><li> <a href="/2026-11-25-curated-november-elastic96-springai21">2026年11月25日技术精选：Elastic 9.6 与 Spring AI 2.1</a> </li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">社交</h3> <ul class="footer-list"> <li> <a href="https://github.com/littlepug" target="_blank" rel="noopener">GitHub</a> </li> <li> <a href="/about">联系与合作</a> </li> </ul> </div> </div> <p class="footer-built">Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a></p> </footer> <script type="module">const n=document.documentElement,d=document.getElementById("theme-toggle"),e=document.getElementById("nav-toggle"),a=document.getElementById("nav-mobile");d?.addEventListener("click",()=>{const t=n.getAttribute("data-theme")==="dark"?"light":"dark";n.setAttribute("data-theme",t),localStorage.setItem("theme",t)});e?.addEventListener("click",()=>{a?.hasAttribute("hidden")?(a?.removeAttribute("hidden"),e.setAttribute("aria-expanded","true"),e.setAttribute("aria-label","关闭菜单")):(a?.setAttribute("hidden",""),e.setAttribute("aria-expanded","false"),e.setAttribute("aria-label","打开菜单"))});a?.querySelectorAll("a").forEach(t=>{t.addEventListener("click",()=>{a.setAttribute("hidden",""),e?.setAttribute("aria-expanded","false"),e?.setAttribute("aria-label","打开菜单")})});</script> </body> </html>  <script type="module">function d(){const t=document.getElementById("article-body");if(!t)return;const e=t.querySelectorAll("h2, h3"),c=document.getElementById("toc-nav");if(c){if(e.length===0){c.innerHTML='<p class="toc-empty">暂无目录</p>';return}c.innerHTML="",e.forEach((n,i)=>{const r=`heading-${i}`;n.id=r;const o=document.createElement("a");o.href=`#${r}`,o.textContent=n.textContent||"",o.className=n.tagName==="H2"?"toc-h2":"toc-h3",o.addEventListener("click",s=>{s.preventDefault();const l=document.getElementById(r);if(l){const a=l.getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:a,behavior:"smooth"}),history.pushState(null,"",`#${r}`)}}),c.appendChild(o)})}}function u(){const t=document.querySelectorAll("#article-body h2[id], #article-body h3[id]"),e=document.querySelectorAll("#toc-nav a");if(t.length===0||e.length===0)return;const c=new IntersectionObserver(n=>{n.forEach(i=>{if(!i.isIntersecting)return;const r=i.target.id,o=document.querySelector(`#toc-nav a[href="#${r}"]`);o&&(e.forEach(s=>s.classList.remove("toc-active")),o.classList.add("toc-active"))})},{rootMargin:"-80px 0px -70% 0px",threshold:0});t.forEach(n=>c.observe(n))}document.addEventListener("DOMContentLoaded",()=>{d(),u();const t=document.getElementById("back-to-top");if(!t)return;let e=!1;window.addEventListener("scroll",()=>{e||(requestAnimationFrame(()=>{t.classList.toggle("visible",window.scrollY>400),e=!1}),e=!0)},{passive:!0}),t.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})});</script> 
