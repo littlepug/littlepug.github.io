@@ -1,0 +1,134 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="十二月第三周，AI Agent 侧迎来一次范式冲击：微软开源的 FreeHand 只用约 200 词提示加一个 bash 工具，就在 5 大基准上平均跑赢 Codex、Claude Code 与 Gemini CLI 官方框架，单任务成本降约 45%。大数据侧，Kafka Streams 合入 input.buffer.max.bytes 参数。Java 侧聚焦 JDK 27 升级后内存变化的两个默认值，Spring Boot 4.2 把 SSL Bundle 热加载扩展到 LDAP。另附 floorplan 与 Helm 两个实用工具。"><title>2026年12月16日技术精选：极简 Agent 与 Kafka 缓冲调优 - littlepug&#39;s blog</title><link rel="canonical" href="https://littlepug.github.io/2026-12-16-curated-december-freehand-kafka-buffer/"><link rel="icon" href="/images/avatar.jpg"><meta property="og:type" content="article"><meta property="og:title" content="2026年12月16日技术精选：极简 Agent 与 Kafka 缓冲调优 - littlepug's blog"><meta property="og:description" content="十二月第三周，AI Agent 侧迎来一次范式冲击：微软开源的 FreeHand 只用约 200 词提示加一个 bash 工具，就在 5 大基准上平均跑赢 Codex、Claude Code 与 Gemini CLI 官方框架，单任务成本降约 45%。大数据侧，Kafka Streams 合入 input.buffer.max.bytes 参数。Java 侧聚焦 JDK 27 升级后内存变化的两个默认值，Spring Boot 4.2 把 SSL Bundle 热加载扩展到 LDAP。另附 floorplan 与 Helm 两个实用工具。"><meta property="og:url" content="https://littlepug.github.io/2026-12-16-curated-december-freehand-kafka-buffer/"><meta property="og:image" content="https://littlepug.github.io/images/covers/curated-december-16-2026.svg"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="2026年12月16日技术精选：极简 Agent 与 Kafka 缓冲调优 - littlepug's blog"><meta name="twitter:description" content="十二月第三周，AI Agent 侧迎来一次范式冲击：微软开源的 FreeHand 只用约 200 词提示加一个 bash 工具，就在 5 大基准上平均跑赢 Codex、Claude Code 与 Gemini CLI 官方框架，单任务成本降约 45%。大数据侧，Kafka Streams 合入 input.buffer.max.bytes 参数。Java 侧聚焦 JDK 27 升级后内存变化的两个默认值，Spring Boot 4.2 把 SSL Bundle 热加载扩展到 LDAP。另附 floorplan 与 Helm 两个实用工具。"><meta name="twitter:image" content="https://littlepug.github.io/images/covers/curated-december-16-2026.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"><link rel="alternate" type="application/rss+xml" title="littlepug's blog" href="/rss.xml"><script>
+    (function () {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored === 'light' || stored === 'dark' ? stored : prefersDark ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script><style>.breadcrumb[data-astro-cid-qaanghzh]{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-secondary);margin-bottom:24px;flex-wrap:wrap}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]{color:var(--text-secondary);transition:color .2s}.breadcrumb[data-astro-cid-qaanghzh] a[data-astro-cid-qaanghzh]:hover{color:var(--primary)}.breadcrumb-sep[data-astro-cid-qaanghzh]{color:var(--border)}.breadcrumb-current[data-astro-cid-qaanghzh]{color:var(--text);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(320px,70vw)}
+</style>
+<link rel="stylesheet" href="/_astro/_slug_.1eiq_kPK.css">
+<link rel="stylesheet" href="/_astro/_slug_.CFjVZyY0.css"></head> <body> <header class="site-header"> <div class="header-inner"> <a href="/" class="brand"> <img src="/images/avatar.jpg" alt="" class="brand-avatar" width="32" height="32"> <span class="brand-name">littlepug</span> </a> <nav class="nav-main" aria-label="主导航"> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item nav-external">
+GitHub
+</a> </nav> <div class="header-actions"> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题"> <span class="icon-sun" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line> <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line> <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line> <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line> </svg> </span> <span class="icon-moon" aria-hidden="true"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path> </svg> </span> </button> <button type="button" class="nav-toggle" id="nav-toggle" aria-label="打开菜单" aria-expanded="false"> <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line> </svg> </button> </div> </div> <nav class="nav-mobile" id="nav-mobile" hidden> <a href="/" class="nav-item"> 首页 </a><a href="/archive" class="nav-item"> 归档 </a><a href="/categories" class="nav-item"> 分类 </a><a href="/tags" class="nav-item"> 标签 </a><a href="/about" class="nav-item"> 关于 </a> <a href="https://github.com/littlepug" target="_blank" rel="noopener" class="nav-item">GitHub</a> </nav> </header> <main>  <div class="article-layout" data-astro-cid-fzx4jmue> <article class="article" data-astro-cid-fzx4jmue> <nav class="breadcrumb" aria-label="面包屑" data-astro-cid-qaanghzh> <a href="/" data-astro-cid-qaanghzh>首页</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><a href="/archive" data-astro-cid-qaanghzh>归档</a><span class="breadcrumb-sep" data-astro-cid-qaanghzh>/</span><span class="breadcrumb-current" data-astro-cid-qaanghzh>2026年12月16日技术精选：极简 Agent 与 Kafka 缓冲调优</span> </nav>   <img class="article-cover-banner" src="/images/covers/curated-december-16-2026.svg" alt="2026年12月16日技术精选：极简 Agent 与 Kafka 缓冲调优" width="800" height="450" loading="eager" decoding="async" data-astro-cid-rnodp2ee>  <header class="article-header" data-astro-cid-fzx4jmue> <span class="article-category" data-astro-cid-fzx4jmue>技术精选</span> <h1 class="article-title" data-astro-cid-fzx4jmue>2026年12月16日技术精选：极简 Agent 与 Kafka 缓冲调优</h1> <div class="article-meta" data-astro-cid-fzx4jmue> <time datetime="2026-12-16" data-astro-cid-fzx4jmue> 2026-12-16 </time> <span class="article-dot" aria-hidden="true" data-astro-cid-fzx4jmue>&middot;</span> <span data-astro-cid-fzx4jmue>8 min 阅读</span> </div> </header> <div class="article-body" id="article-body" data-astro-cid-fzx4jmue> <p>十二月第三周，两条线值得后端开发者留意：AI Agent 侧，微软开源了一个「反直觉」的极简框架 FreeHand——只留一个 bash 工具，反而跑赢了各家官方 Harness；大数据与 Java 侧，Kafka Streams 新增输入缓冲参数，JDK 27 升级后的内存变化开始被社区系统性拆解。本期精选 <strong>6 条</strong>，每条附「是什么 / 为什么值得看 / 适合谁」。</p>
+<h2 id="本周精选">本周精选</h2>
+<h3 id="1-microsoftfreehand把-agent-脚手架拆到只剩一个-bash">1. microsoft/FreeHand：把 Agent 脚手架拆到只剩一个 bash</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：微软亚洲研究院联合西安交通大学、浙江大学、复旦大学开源的极简 Agent Harness（MIT 协议，已上线 PyPI，截至 12/15 约 1.18 万 star）。它的做法与主流「保姆式」框架相反：给模型的静态上下文只有约 <strong>200 词运行说明（约 0.35K token）</strong>，工具只有一个 <strong>bash</strong>，外加一份模型可自行编辑的记忆文件 <code>transcript.json</code>，以及每轮一行显示 token / 费用 / 耗时的开销仪表盘。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：论文《Freehand: The Bitter Lesson Comes to Agent Harnesses》（arXiv:2612.02442）的结论很锋利——过去两年大家都在给 Harness「做加法」：更长的系统提示词、几十个专用工具、写死的超时与自动摘要。FreeHand 团队通过源码审读 + API 抓包审计了 Codex CLI、Claude Code、Gemini CLI、DeepSeek Harness 等框架，发现它们在模型看到任务前，就已预设了策略指导、执行接口和记忆压缩三件事。拆掉这些之后，在 5 大领域基准、3 大前沿模型（GPT-6-astra、Claude Opus 5.5、Gemini 4 Carbon）共 11 组对照中，FreeHand 平均得分比各家官方框架<strong>高 5.1 个百分点</strong>，单任务平均成本从 7.14 美元降到 3.89 美元（<strong>约降 45%</strong>，早期初稿为 49%）。</p>
+</li>
+</ul>
+<p>一个直观案例：OSWorld 2.1 的模拟订票任务里，Codex 调了 430 次工具、花 76 分钟 / 57.45 美元没订成；FreeHand 让模型自己写脚本把点击、填表和截图检查合到一起，21 分钟 / 9.95 美元完成。再看静态上下文对比：Codex CLI 约 15.1K、Gemini CLI 约 9.5K、Claude Code 约 8.5K token，FreeHand 只有约 0.35K。</p>
+<ul>
+<li>
+<p><strong>适合谁</strong>：关注 Agent 框架设计、想把 token 成本降下来的后端 / AI 工程师，以及所有用 Claude Code、Codex、Gemini CLI 的人——它提供了一份「极简路线」的对照样本。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a> · <a href="https://arxiv.org/abs/2612.02442">论文 arXiv:2612.02442</a> · <a href="https://www.qbitai.com/2026/12/515599.html">量子位报道</a> · <a href="https://www.51cto.com/article/863951.html">51CTO 拆解</a></p>
+</li>
+</ul>
+<blockquote>
+<p>注：star 数与成本数字为第三方 / 论文口径，以仓库与原文为准。</p>
+</blockquote>
+<h2 id="代码小技巧">代码小技巧</h2>
+<h3 id="2-jdk-27-升级后内存涨了两个默认值在作怪">2. JDK 27 升级后内存涨了？两个默认值在作怪</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：腾讯云开发者社区近期的一篇文章，系统拆解了 JDK 27 升级后「内存涨了、GC 停顿变了」背后的两个运行时默认值改动——<strong>G1 全环境默认</strong>、<strong>紧凑对象头默认开启</strong>。两者都不改 API、不报错，却实实在在地改变运行时行为，属于典型的「沉默回归」。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：文章的价值在选型表而非新知识。官方数据：紧凑头在 SPECjbb2015 上少用 22% 堆、少花 8% CPU、GC 次数降 15%。但落到具体场景，作者给了几条可直接抄的结论：<strong>2C4G 以上常规微服务用默认值即可</strong>（显式写 <code>-XX:+UseG1GC</code> 反而是噪音）；<strong>1C1G 的定时任务 / 批处理</strong>建议压测对比 G1 与 Serial；<strong>依赖对象头的 agent</strong> 要预发验证、必要时 <code>-XX:-UseCompactObjectHeaders</code> 回退；<strong>延迟敏感（P99 &#x3C; 50ms）</strong> 保留 G1 并调小 <code>MaxGCPauseMillis</code>。对 1C2G 小容器，给出的参数是：</p>
+</li>
+</ul>
+<pre class="astro-code github-dark-dimmed" style="background-color:#22272e;color:#adbac7; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#F69D50">java</span><span style="color:#6CB6FF"> -XX:MaxRAMPercentage=65</span><span style="color:#F47067"> \</span></span>
+<span class="line"><span style="color:#6CB6FF">     -XX:MaxGCPauseMillis=300</span><span style="color:#F47067"> \</span></span>
+<span class="line"><span style="color:#6CB6FF">     -XX:InitiatingHeapOccupancyPercent=40</span><span style="color:#F47067"> \</span></span>
+<span class="line"><span style="color:#6CB6FF">     -Xlog:gc</span><span style="color:#F47067">*</span><span style="color:#6CB6FF">:file=gc.log:time,level,tags</span><span style="color:#F47067"> \</span></span>
+<span class="line"><span style="color:#6CB6FF">     -jar</span><span style="color:#96D0FF"> app.jar</span></span></code></pre>
+<p><code>MaxRAMPercentage=65</code> 给堆外留够空间；<code>MaxGCPauseMillis</code> 放宽到 300ms 减少收集频次；IHOP 从 45 降到 40 让并发标记早一点启动。三者都要压测验证，别照抄。升级清单里必须含三项：启动日志确认收集器、<code>/jvm</code> 接口确认紧凑头、压测对比 P99 和 RSS。</p>
+<ul>
+<li>
+<p><strong>适合谁</strong>：正在评估 JDK 21/25 → 27 升级、或跑在小容器上的 Java 后端团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://developer.cloud.tencent.com/article/2805148">JDK 27 升级后内存涨了？两个默认值在作怪 — 腾讯云开发者社区</a></p>
+</li>
+</ul>
+<h3 id="3-spring-boot-42ssl-bundle-热加载扩展到-ldap">3. Spring Boot 4.2：SSL Bundle 热加载扩展到 LDAP</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：Spring Boot 4.2.0 把声明式的 <code>spring.ssl.bundle</code> 体系从 Web 容器（Tomcat/Jetty/Netty）、RestClient/WebClient，进一步扩展到了 <strong>LDAP 客户端（LdapContextSource）与嵌入式 LDAP 服务端</strong>，并延续底层对密钥库文件变更的监听（reload-on-update）热加载机制。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：证书轮换一直是后端的「老硬骨头」。此前给 LDAPS 换证书，要么把信任库路径塞进全局 JVM 参数 <code>-Djavax.net.ssl.trustStore</code>，要么自己继承 <code>DefaultSpringSecurityContextSource</code> 硬写一套 <code>SSLSocketFactory</code> 工厂类。4.2 之后，当 cert-manager 或企业 CA 轮换脚本更新挂载进容器的 PKCS12/PEM 文件后，进程可以<strong>零重启、不断流</strong>地重建 SSLContext 完成证书接管。这对要合规轮换证书、又不愿停机的团队很实用。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：在 Spring Boot 上接 LDAP / AD 认证、有证书轮换合规要求的后端团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://blog.csdn.net/alex_goden/article/details/171906542">Spring Boot 4.2 引入 SSL Bundle 热加载 — CSDN</a> · <a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes">Spring Boot 4.2 Release Notes</a>（具体配置写法与并发安全边界以官方 Release Notes 为准，社区文章部分细节待核实）</p>
+</li>
+</ul>
+<h2 id="技术科普">技术科普</h2>
+<h3 id="4-kafka-streams-新增-inputbuffermaxbytes放宽输入缓冲的代价与收益">4. Kafka Streams 新增 input.buffer.max.bytes：放宽输入缓冲的代价与收益</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：Apache Kafka 于 <strong>12/4 将 KAFKA-13152 合入主干</strong>，为 Kafka Streams 新增 <code>input.buffer.max.bytes</code> 参数，默认 <strong>536,870,912 字节（512 MiB）/ 实例</strong>。它补齐了 KIP-770 的输入缓冲部分（Kafka 3.4.0 当时只引入了状态存储缓存等改动，未提供此输入缓冲参数）。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：这是 Streams 输入缓冲机制的一次重要「换挡」。旧参数 <code>buffered.records.per.partition</code> 按<strong>条数</strong>计（默认每分区 1000 条），一条几百字节的日志和一条几十 KiB 的事件都算「一条」；新机制改为在分区输入队列里按<strong>字节数</strong>统计，再汇总到任务与流线程——512 MiB 由流线程平分，4 线程各约 128 MiB、8 线程各约 64 MiB。</p>
+</li>
+</ul>
+<p>这个变化还带一个隐含后果：<strong>没有显式设置新旧参数的应用，原先「每分区 1000 条」的隐式限制将不再生效</strong>；已显式设置旧参数的应用，写入新参数后旧限制也会失效。关键判断：只有当「取数不及时、处理线程仍有余力」时，更深的输入队列才可能提升吞吐；如果线程被计算 / 状态存储 / 输出写入拖住，更大的缓冲只是让更多记录提前进内存，既不加快处理、还可能放大内存峰值与尾延迟。运维上可结合分区暂停、业务完成速率、内存峰值和端到端尾延迟，判断调大缓冲是否值得。</p>
+<ul>
+<li>
+<p><strong>适合谁</strong>：跑 Kafka Streams 有状态流处理、需要权衡吞吐与内存 / 延迟的团队。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://www.a5idc.com/article/31500.html">Kafka Streams 输入缓冲字节上限配置合入主干 — A5数据</a> · <a href="https://issues.apache.org/jira/browse/KAFKA-13152">KAFKA-13152 — Apache JIRA</a>（目前为代码合入，尚未随正式版本交付，升级说明列在 4.5.0 段落）</p>
+</li>
+</ul>
+<h2 id="工具推荐">工具推荐</h2>
+<h3 id="5-floorplan让-ai-用大白话画出你的代码库架构图">5. floorplan：让 AI 用大白话画出你的代码库架构图</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：一个本周在 AI 编程类榜单冲到第一的开源工具（约 7.9K star，待核实），让 Claude 或 Codex 读取你的代码库，生成一份<strong>交互式的纯文字架构地图</strong>，用自然语言描述模块关系。它只往项目里写两个地方——<code>floorplan/</code> 目录和（Claude Code 场景下）<code>CLAUDE.local.md</code> 的一小段——两者都不会提交进 git。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：对「接手陌生大仓库」的场景，它比 grep 更接近人的理解方式：不再是文件树 + 符号跳转，而是一张「这个模块负责什么、依赖谁、数据怎么流」的可读地图，且支持刷新。作为技能挂到 Claude Code / Codex 上即可用，<code>scan.mjs</code> 脚本扫描代码库、<code>architecture.json</code> 存结构。对常年要给旧系统「考古」的后端开发者，是一份低成本的上下文入口。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：需要快速理解大型 / 遗留代码库、或用 AI 协作开发的后端工程师。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/haydenschmitty/floorplan">GitHub - haydenschmitty/floorplan</a>（star 数与具体能力以仓库 README 为准）</p>
+</li>
+</ul>
+<h3 id="6-helm-v433一次敦促升级的安全更新">6. Helm v4.3.3：一次敦促升级的安全更新</h3>
+<ul>
+<li>
+<p><strong>是什么</strong>：Kubernetes 官方包管理器 Helm 于 <strong>12/6 发布 v4.3.3</strong>，是一个<strong>安全版本</strong>，官方发布说明明确敦促用户升级以修复已报告的安全漏洞。</p>
+</li>
+<li>
+<p><strong>为什么值得看</strong>：老牌基础设施项目冲上热门榜，通常就靠这种「该升级了」的契机。对用 Helm 管理应用部署的后端 / 平台团队，安全更新是低成本的合规动作——不需要评估新特性，只需确认升级不破坏现有 chart。漏洞的具体技术细节以 <a href="https://github.com/helm/helm/releases">Helm 官方发布说明</a> 为准。</p>
+</li>
+<li>
+<p><strong>适合谁</strong>：在生产环境用 Helm 部署服务的运维与后端开发者。</p>
+</li>
+<li>
+<p><strong>链接</strong>：<a href="https://github.com/helm/helm/releases">Helm Releases — GitHub</a></p>
+</li>
+</ul>
+<h2 id="来源">来源</h2>
+<ol>
+<li><a href="https://github.com/microsoft/FreeHand">microsoft/FreeHand</a> · <a href="https://arxiv.org/abs/2612.02442">Freehand: The Bitter Lesson Comes to Agent Harnesses（arXiv:2612.02442）</a></li>
+<li><a href="https://developer.cloud.tencent.com/article/2805148">JDK 27 升级后内存涨了？两个默认值在作怪 — 腾讯云开发者社区</a></li>
+<li><a href="https://blog.csdn.net/alex_goden/article/details/171906542">Spring Boot 4.2 引入 SSL Bundle 热加载 — CSDN</a> · <a href="https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.2-Release-Notes">Spring Boot 4.2 Release Notes</a></li>
+<li><a href="https://www.a5idc.com/article/31500.html">Kafka Streams 输入缓冲字节上限配置合入主干 — A5数据</a> · <a href="https://issues.apache.org/jira/browse/KAFKA-13152">KAFKA-13152 — Apache JIRA</a></li>
+<li><a href="https://github.com/haydenschmitty/floorplan">GitHub - haydenschmitty/floorplan</a></li>
+<li><a href="https://github.com/helm/helm/releases">Helm Releases — GitHub</a></li>
+</ol> </div> <footer class="article-footer" data-astro-cid-fzx4jmue> <div class="article-footer-tags" data-astro-cid-fzx4jmue> <a href="/tags/curated" class="tag" data-astro-cid-fzx4jmue> curated </a><a href="/tags/ai" class="tag" data-astro-cid-fzx4jmue> ai </a><a href="/tags/java" class="tag" data-astro-cid-fzx4jmue> java </a><a href="/tags/spring" class="tag" data-astro-cid-fzx4jmue> spring </a><a href="/tags/bigdata" class="tag" data-astro-cid-fzx4jmue> bigdata </a><a href="/tags/tools" class="tag" data-astro-cid-fzx4jmue> tools </a> </div> <a href="/" class="back-home" data-astro-cid-fzx4jmue>&larr; 返回首页</a> </footer> </article> <aside class="toc-sidebar" id="toc-sidebar" aria-label="文章目录" data-astro-cid-fzx4jmue> <div class="toc-inner" data-astro-cid-fzx4jmue> <h4 class="toc-title" data-astro-cid-fzx4jmue>目录</h4> <nav id="toc-nav" class="toc-nav" data-astro-cid-fzx4jmue> <p class="toc-empty" data-astro-cid-fzx4jmue>加载中…</p> </nav> </div> </aside> <button id="back-to-top" class="back-to-top" type="button" aria-label="回到顶部" data-astro-cid-fzx4jmue> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-fzx4jmue> <line x1="12" y1="19" x2="12" y2="5" data-astro-cid-fzx4jmue></line><polyline points="5 12 12 5 19 12" data-astro-cid-fzx4jmue></polyline> </svg> </button> </div>  </main> <footer class="site-footer"> <div class="footer-grid"> <div class="footer-col"> <p class="footer-brand">
+&copy; 2020 – 2026 <strong>littlepug</strong> </p> <p class="footer-desc">Java 后端与大数据实践，以及 AI 行业快讯、技术精选 — 学习笔记 / 资讯 / 阅读清单。</p> </div> <div class="footer-col"> <h3 class="footer-heading">导航</h3> <ul class="footer-list"> <li><a href="/">首页</a></li><li><a href="/archive">归档</a></li><li><a href="/categories">分类</a></li><li><a href="/tags">标签</a></li><li><a href="/about">关于</a></li> <li><a href="/rss.xml">RSS</a></li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">最近文章</h3> <ul class="footer-list"> <li> <a href="/2026-12-16-curated-december-freehand-kafka-buffer">2026年12月16日技术精选：极简 Agent 与 Kafka 缓冲调优</a> </li><li> <a href="/2026-12-15-curated-december-post-quantum-tls-spring-agent">2026年12月15日技术精选：后量子TLS与Spring Agent</a> </li><li> <a href="/2026-12-03-curated-december-jdk28-freeze-agent-skills">2026年12月3日技术精选：JDK 28 特性冻结与 Agent 技能库</a> </li><li> <a href="/2026-12-02-curated-december-structured-concurrency-agent-review">2026年12月2日技术精选：结构化并发定稿与 Agent 审阅层</a> </li><li> <a href="/2026-11-26-curated-november-zgc-agent-ecosystem">2026年11月26日技术精选：ZGC 自适应堆与 Agent 生态</a> </li> </ul> </div> <div class="footer-col"> <h3 class="footer-heading">社交</h3> <ul class="footer-list"> <li> <a href="https://github.com/littlepug" target="_blank" rel="noopener">GitHub</a> </li> <li> <a href="/about">联系与合作</a> </li> </ul> </div> </div> <p class="footer-built">Built with <a href="https://astro.build" target="_blank" rel="noopener">Astro</a></p> </footer> <script type="module">const n=document.documentElement,d=document.getElementById("theme-toggle"),e=document.getElementById("nav-toggle"),a=document.getElementById("nav-mobile");d?.addEventListener("click",()=>{const t=n.getAttribute("data-theme")==="dark"?"light":"dark";n.setAttribute("data-theme",t),localStorage.setItem("theme",t)});e?.addEventListener("click",()=>{a?.hasAttribute("hidden")?(a?.removeAttribute("hidden"),e.setAttribute("aria-expanded","true"),e.setAttribute("aria-label","关闭菜单")):(a?.setAttribute("hidden",""),e.setAttribute("aria-expanded","false"),e.setAttribute("aria-label","打开菜单"))});a?.querySelectorAll("a").forEach(t=>{t.addEventListener("click",()=>{a.setAttribute("hidden",""),e?.setAttribute("aria-expanded","false"),e?.setAttribute("aria-label","打开菜单")})});</script> </body> </html>  <script type="module">function d(){const t=document.getElementById("article-body");if(!t)return;const e=t.querySelectorAll("h2, h3"),c=document.getElementById("toc-nav");if(c){if(e.length===0){c.innerHTML='<p class="toc-empty">暂无目录</p>';return}c.innerHTML="",e.forEach((n,i)=>{const r=`heading-${i}`;n.id=r;const o=document.createElement("a");o.href=`#${r}`,o.textContent=n.textContent||"",o.className=n.tagName==="H2"?"toc-h2":"toc-h3",o.addEventListener("click",s=>{s.preventDefault();const l=document.getElementById(r);if(l){const a=l.getBoundingClientRect().top+window.scrollY-80;window.scrollTo({top:a,behavior:"smooth"}),history.pushState(null,"",`#${r}`)}}),c.appendChild(o)})}}function u(){const t=document.querySelectorAll("#article-body h2[id], #article-body h3[id]"),e=document.querySelectorAll("#toc-nav a");if(t.length===0||e.length===0)return;const c=new IntersectionObserver(n=>{n.forEach(i=>{if(!i.isIntersecting)return;const r=i.target.id,o=document.querySelector(`#toc-nav a[href="#${r}"]`);o&&(e.forEach(s=>s.classList.remove("toc-active")),o.classList.add("toc-active"))})},{rootMargin:"-80px 0px -70% 0px",threshold:0});t.forEach(n=>c.observe(n))}document.addEventListener("DOMContentLoaded",()=>{d(),u();const t=document.getElementById("back-to-top");if(!t)return;let e=!1;window.addEventListener("scroll",()=>{e||(requestAnimationFrame(()=>{t.classList.toggle("visible",window.scrollY>400),e=!1}),e=!0)},{passive:!0}),t.addEventListener("click",()=>{window.scrollTo({top:0,behavior:"smooth"})})});</script> 
