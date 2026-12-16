@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="AI Briefing 2026-12-16 开源编码代理与机器人">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="45%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0 L0 0 0 28" fill="none" stroke="#312e81" stroke-opacity="0.2" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+
+  <!-- left: code brackets + co-evolving nodes -->
+  <g transform="translate(198 312)">
+    <path d="M-58 -44 L-84 0 L-58 44 M-10 -44 L16 0 L-10 44" fill="none" stroke="#ffffff" stroke-opacity="0.9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="46" cy="-26" r="9" fill="#a5f3fc" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="46" cy="26" r="9" fill="#a5f3fc" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="96" cy="0" r="11" fill="#ffffff" fill-opacity="0.92"/>
+    <path d="M52 -22 L88 -4 M52 22 L88 4" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="2.4" stroke-dasharray="4 4"/>
+    <text y="92" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#ffffff" fill-opacity="0.95" text-anchor="middle">模型 &#8646; Harness 协同进化</text>
+  </g>
+
+  <!-- right: robotic arm reaching to a code chip -->
+  <g transform="translate(614 306)">
+    <rect x="-66" y="30" width="66" height="44" rx="8" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2"/>
+    <path d="M-52 44 L-44 52 L-58 52 M-40 44 L-48 52" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="-16" cy="52" r="7" fill="#a5f3fc" stroke="#ffffff" stroke-width="2"/>
+    <path d="M-16 52 L6 20 L44 -6" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="6" cy="20" r="6" fill="#ffffff"/>
+    <path d="M44 -6 l14 -6 M44 -6 l4 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <text y="98" font-family="system-ui,-apple-system,sans-serif" font-size="13" fill="#ffffff" fill-opacity="0.92" text-anchor="middle">通用模型 &#8594; 真实机械臂</text>
+  </g>
+
+  <!-- title block -->
+  <rect x="0" y="0" width="800" height="200" fill="url(#fade)"/>
+  <text x="48" y="60" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="700" fill="#c7d2fe" letter-spacing="2">BRIEFING · 2026-12-16</text>
+  <text x="48" y="112" font-family="system-ui,-apple-system,sans-serif" font-size="36" font-weight="800" fill="#ffffff">开源编码代理混战</text>
+  <text x="48" y="158" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="600" fill="#a5f3fc">大模型下场造机器人</text>
+</svg>
