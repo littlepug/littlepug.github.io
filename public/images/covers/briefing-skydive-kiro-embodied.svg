@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="AI Briefing 2026-12-17 物理图灵测试与软件工厂">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#042f2e"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#042f2e" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#042f2e" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L0 0 0 30" fill="none" stroke="#5eead4" stroke-opacity="0.16" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <rect width="800" height="450" fill="url(#grid)"/>
+
+  <!-- left: cursor arrow reaching out -->
+  <g transform="translate(214 316)">
+    <path d="M-72 -56 L-72 40 L-46 14 L-28 54 L-8 46 L-26 8 L10 6 Z" fill="#ffffff" fill-opacity="0.92" stroke="#042f2e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M-58 -38 L22 20" fill="none" stroke="#5eead4" stroke-width="3" stroke-dasharray="6 6" stroke-opacity="0.9"/>
+    <text y="86" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#ffffff" fill-opacity="0.95" text-anchor="middle">会点鼠标的 Agent</text>
+  </g>
+
+  <!-- center: crossing bridge / divide -->
+  <g transform="translate(400 300)">
+    <path d="M-26 4 L26 4 M14 -8 L26 4 L14 16" fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="4" r="34" fill="none" stroke="#5eead4" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="4 6"/>
+    <text y="70" font-family="system-ui,-apple-system,sans-serif" font-size="12" fill="#a7f3d0" fill-opacity="0.95" text-anchor="middle">零样本跨界</text>
+  </g>
+
+  <!-- right: robot gripper + factory gear -->
+  <g transform="translate(600 306)">
+    <path d="M-40 -58 L-40 -8 L-70 22 L-70 44" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M40 -58 L40 -8 L70 22 L70 44" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="-16" y="-66" width="32" height="34" rx="6" fill="#5eead4" stroke="#ffffff" stroke-width="2"/>
+    <circle cx="-70" cy="50" r="7" fill="#ffffff"/>
+    <circle cx="70" cy="50" r="7" fill="#ffffff"/>
+    <circle cx="0" cy="60" r="20" fill="none" stroke="#a7f3d0" stroke-opacity="0.85" stroke-width="4" stroke-dasharray="7 5"/>
+    <text y="102" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700" fill="#ffffff" fill-opacity="0.95" text-anchor="middle">操控真实机械臂</text>
+  </g>
+
+  <!-- title block -->
+  <rect x="0" y="0" width="800" height="200" fill="url(#fade)"/>
+  <text x="48" y="60" font-family="system-ui,-apple-system,sans-serif" font-size="18" font-weight="700" fill="#a7f3d0" letter-spacing="2">BRIEFING · 2026-12-17</text>
+  <text x="48" y="112" font-family="system-ui,-apple-system,sans-serif" font-size="34" font-weight="800" fill="#ffffff">机器人逼近物理图灵测试</text>
+  <text x="48" y="158" font-family="system-ui,-apple-system,sans-serif" font-size="24" font-weight="600" fill="#5eead4">编码代理长成软件工厂</text>
+</svg>
